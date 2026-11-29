@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개방경제 총수요곡선</title>
+<style>
+  :root{
+    --paper:#ffffff; --ink:#111111; --soft:#8a8a8a; --line:#e6e6e6;
+    --is:#2f4b86; --isghost:#b9c3d8; --lm:#9a2b2b; --lmghost:#dcbcbc;
+    --ad:#2f4b86; --adghost:#b9c3d8; --eq:#111111;
+    --sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Apple SD Gothic Neo","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;padding:4px 2px 14px}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.02rem;margin:4px 2px 2px}
+  .sub{color:var(--soft);font-size:0.78rem;margin:0 2px 10px}
+  svg{display:block;width:100%;height:auto;touch-action:none}
+  .axis{stroke:var(--ink);stroke-width:1.2}
+  .tickline{stroke:var(--line);stroke-width:1}
+  .is{stroke:var(--is);stroke-width:2.4;fill:none}
+  .lm{stroke:var(--lm);stroke-width:2.4;fill:none}
+  .lmghost{stroke:var(--lmghost);stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+  .ad{stroke:var(--ad);stroke-width:2.4;fill:none}
+  .adghost{stroke:var(--adghost);stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+  .lbl{font-size:12.5px;fill:var(--ink)}
+  .lbl.is{fill:var(--is)} .lbl.lm{fill:var(--lm)} .lbl.ad{fill:var(--ad)} .lbl.soft{fill:var(--soft)}
+  .axlbl{font-size:12px;fill:var(--soft)}
+  .panlbl{font-size:11.5px;fill:var(--soft)}
+  .eqpt{fill:var(--eq);stroke:#fff;stroke-width:1.5}
+  .guide{stroke:var(--soft);stroke-width:1;stroke-dasharray:3 3}
+  .link{stroke:var(--ink);stroke-width:1.1;stroke-dasharray:4 3;opacity:0.5}
+  .controls{margin-top:12px;display:grid;gap:10px}
+  .row .top{display:flex;justify-content:space-between;align-items:baseline}
+  .row label{font-size:0.86rem;font-weight:500}
+  .row .val{font-size:0.82rem;color:var(--is);font-variant-numeric:tabular-nums;font-weight:600}
+  .row .hint{font-size:0.72rem;color:var(--soft)}
+  input[type=range]{width:100%;accent-color:var(--is);height:22px}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  button{font-family:var(--sans);font-size:0.76rem;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+  button:hover{border-color:var(--soft)}
+  button.on{border-color:var(--ink);font-weight:600}
+  .readout{margin-top:11px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px 16px}
+  .readout div{font-size:0.82rem;display:flex;justify-content:space-between;gap:8px}
+  .readout .k{color:var(--soft)}
+  .readout .v{font-variant-numeric:tabular-nums;font-weight:600}
+  .state{margin-top:11px;font-size:0.84rem;background:#f7f7f5;border-radius:8px;padding:9px 11px}
+  .state b{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>개방경제의 총수요곡선 도출</h1>
+  <p class="sub">변동환율제 소국 개방경제에서 물가 <i>P</i>를 바꾸면 실질잔고 <i>M/P</i>가 변해 LM*이 움직이고, 균형소득이 아래 총수요곡선 위 한 점으로 옮겨진다. IS* <i>Y</i> = 1600 − 200<i>e</i>, 명목통화 <i>M</i> = 3000, LM*은 <i>Y</i> = <i>M/P</i> + 200에서 수직이다.</p>
+
+  <svg id="chart" viewBox="0 0 560 560" role="img" aria-label="개방경제 총수요곡선 도출 그래프"></svg>
+
+  <div class="controls">
+    <div class="row">
+      <div class="top"><label for="mP">물가수준 P</label><span class="val" id="vP">3.0</span></div>
+      <input type="range" id="mP" min="2.6" max="5" value="3" step="0.1">
+      <span class="hint">P가 오르면 M/P가 줄어 LM*이 왼쪽으로 옮기고 소득이 준다. 그래서 총수요곡선은 우하향한다.</span>
+    </div>
+    <div class="btns">
+      <button id="b0" class="on">기준 (M = 3000)</button>
+      <button id="b1">확장 금융정책 (M = 3600)</button>
+    </div>
+  </div>
+
+  <div class="readout">
+    <div><span class="k">물가 P</span><span class="v" id="rP">3.0</span></div>
+    <div><span class="k">환율 e</span><span class="v" id="rE">2.0</span></div>
+    <div><span class="k">소득 Y</span><span class="v" id="rY">1200</span></div>
+  </div>
+
+  <div class="state" id="state"></div>
+</div>
+
+<script>
+(function(){
+  var W=560, ML=54, MR=66, PW=W-ML-MR;
+  var YMIN=700, YMAX=1700;
+  var TMT=30, TPH=206, EMAX=5;      // top: MF (Y,e)
+  var BMT=322, BPH=170, PMAX=6;      // bottom: AD (Y,P)
+  var svg=document.getElementById('chart');
+  var NS="http://www.w3.org/2000/svg";
+  var M=3000, baseM=3000;
+
+  function x(Y){ return ML + ((Y-YMIN)/(YMAX-YMIN))*PW; }
+  function ty(e){ return TMT + TPH - (e/EMAX)*TPH; }
+  function by(P){ return BMT + BPH - (P/PMAX)*BPH; }
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  function txt(s,a){ var e=el('text',a); e.textContent=s; return e; }
+  function ylm(Mv,P){ return Mv/P + 200; }
+  function estar(Mv,P){ return (1600 - ylm(Mv,P))/200; }
+  // IS* Y=1600-200e as polyline in top panel
+  function isPath(){
+    var pts=[],n=120;
+    for(var i=0;i<=n;i++){ var ev=(i/n)*EMAX, Yv=1600-200*ev;
+      if(Yv<YMIN||Yv>YMAX) continue; pts.push(x(Yv).toFixed(1)+","+ty(ev).toFixed(1)); }
+    return "M"+pts.join(" L");
+  }
+  // AD: Y = Mv/P + 200, parametrized by P
+  function adPath(Mv){
+    var pts=[],n=220;
+    for(var i=0;i<=n;i++){ var Pv=2.0+(i/n)*(PMAX-2.0); if(Pv>PMAX) break;
+      var Yv=ylm(Mv,Pv); if(Yv<YMIN||Yv>YMAX) continue; pts.push(x(Yv).toFixed(1)+","+by(Pv).toFixed(1)); }
+    return pts.length?"M"+pts.join(" L"):"";
+  }
+
+  function draw(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var P=+document.getElementById('mP').value;
+    var Y=ylm(M,P), e=estar(M,P);
+
+    // ===== TOP: Mundell-Fleming =====
+    for(var g=900;g<=1600;g+=200){ svg.appendChild(el('line',{x1:x(g),y1:TMT,x2:x(g),y2:TMT+TPH,class:'tickline'})); }
+    for(var s=1;s<=EMAX;s++){ svg.appendChild(el('line',{x1:ML,y1:ty(s),x2:ML+PW,y2:ty(s),class:'tickline'})); }
+    svg.appendChild(el('line',{x1:ML,y1:TMT,x2:ML,y2:TMT+TPH,class:'axis'}));
+    svg.appendChild(el('line',{x1:ML,y1:TMT+TPH,x2:ML+PW,y2:TMT+TPH,class:'axis'}));
+    svg.appendChild(txt('환율 e',{x:ML-8,y:TMT+8,class:'axlbl','text-anchor':'end'}));
+    svg.appendChild(txt('① 먼델-플레밍 모형',{x:ML+2,y:TMT-10,class:'panlbl'}));
+    for(var s2=1;s2<=EMAX;s2++){ svg.appendChild(txt(String(s2),{x:ML-6,y:ty(s2)+4,class:'axlbl','text-anchor':'end'})); }
+    // ghost LM at base P reference? show previous-M ghost only when policy on
+    if(Math.abs(M-baseM)>0.5){ svg.appendChild(el('line',{x1:x(ylm(baseM,P)),y1:TMT,x2:x(ylm(baseM,P)),y2:TMT+TPH,class:'lmghost'})); }
+    svg.appendChild(el('path',{d:isPath(),class:'is'}));
+    svg.appendChild(el('line',{x1:x(Y),y1:TMT,x2:x(Y),y2:TMT+TPH,class:'lm'}));
+    svg.appendChild(txt('IS*',{x:x(640)+2,y:ty(4.6)+4,class:'lbl is'}));
+    svg.appendChild(txt('LM*(P)',{x:x(Y),y:TMT-6,class:'lbl lm','text-anchor':'middle'}));
+    var eyT=ty(Math.max(0,Math.min(EMAX,e)));
+    svg.appendChild(el('line',{x1:ML,y1:eyT,x2:x(Y),y2:eyT,class:'guide'}));
+    svg.appendChild(el('circle',{cx:x(Y),cy:eyT,r:5,class:'eqpt'}));
+
+    // ===== BOTTOM: AD =====
+    for(var g2=900;g2<=1600;g2+=200){ svg.appendChild(el('line',{x1:x(g2),y1:BMT,x2:x(g2),y2:BMT+BPH,class:'tickline'})); }
+    for(var pp=1;pp<=5;pp++){ svg.appendChild(el('line',{x1:ML,y1:by(pp),x2:ML+PW,y2:by(pp),class:'tickline'})); }
+    svg.appendChild(el('line',{x1:ML,y1:BMT,x2:ML,y2:BMT+BPH,class:'axis'}));
+    svg.appendChild(el('line',{x1:ML,y1:BMT+BPH,x2:ML+PW,y2:BMT+BPH,class:'axis'}));
+    svg.appendChild(txt('물가 P',{x:ML-8,y:BMT+8,class:'axlbl','text-anchor':'end'}));
+    svg.appendChild(txt('② 총수요곡선',{x:ML+2,y:BMT-10,class:'panlbl'}));
+    for(var pp2=1;pp2<=5;pp2++){ svg.appendChild(txt(String(pp2),{x:ML-6,y:by(pp2)+4,class:'axlbl','text-anchor':'end'})); }
+    svg.appendChild(txt('소득, 생산량 Y',{x:ML+PW,y:BMT+BPH+28,class:'axlbl','text-anchor':'end'}));
+    for(var g3=900;g3<=1600;g3+=200){ svg.appendChild(txt(String(g3),{x:x(g3),y:BMT+BPH+16,class:'axlbl','text-anchor':'middle'})); }
+    if(Math.abs(M-baseM)>0.5){ svg.appendChild(el('path',{d:adPath(baseM),class:'adghost'})); }
+    svg.appendChild(el('path',{d:adPath(M),class:'ad'}));
+    svg.appendChild(txt('AD',{x:x(Math.min(ylm(M,4.6),YMAX))+4,y:by(4.6)+2,class:'lbl ad'}));
+    var eyB=by(Math.max(0,Math.min(PMAX,P)));
+    svg.appendChild(el('line',{x1:ML,y1:eyB,x2:x(Y),y2:eyB,class:'guide'}));
+    svg.appendChild(el('circle',{cx:x(Y),cy:eyB,r:5,class:'eqpt'}));
+
+    // link line
+    svg.appendChild(el('line',{x1:x(Y),y1:eyT,x2:x(Y),y2:eyB,class:'link'}));
+
+    document.getElementById('vP').textContent=P.toFixed(1);
+    document.getElementById('rP').textContent=P.toFixed(1);
+    document.getElementById('rE').textContent=e.toFixed(2);
+    document.getElementById('rY').textContent=Math.round(Y);
+
+    var msg;
+    if(Math.abs(M-baseM)<0.5){
+      msg='<b>총수요곡선은 왜 우하향하는가.</b> 물가 P를 올리면 실질잔고 M/P가 줄어 LM*이 왼쪽으로 옮기고, 소득이 준다(환율은 오른다). 지금 P = '+P.toFixed(1)+'에서 소득 Y = '+Math.round(Y)+'이다. 이 (Y, P) 짝이 아래 총수요곡선 위의 한 점이다.';
+    }else{
+      msg='<b>확장 금융정책.</b> 통화공급을 3000에서 3600으로 늘리면 각 물가에서 LM*이 더 오른쪽에 서고, 소득이 커진다. 총수요곡선 전체가 오른쪽으로 옮긴다(옅은 선이 이동 전). 재정정책은 이 곡선을 움직이지 못한다. 변동환율제에서는 재정정책이 소득을 바꾸지 못하기 때문이다.';
+    }
+    document.getElementById('state').innerHTML=msg;
+  }
+  document.getElementById('mP').addEventListener('input',draw);
+  function setM(v,on){ M=v;
+    document.getElementById('b0').classList.toggle('on',v===baseM);
+    document.getElementById('b1').classList.toggle('on',v!==baseM);
+    draw();
+  }
+  document.getElementById('b0').addEventListener('click',function(){setM(3000);});
+  document.getElementById('b1').addEventListener('click',function(){setM(3600);});
+  draw();
+})();
+</script>
+</body>
+</html>

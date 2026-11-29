@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>먼델-플레밍 정책분석</title>
+<style>
+  :root{
+    --paper:#ffffff; --ink:#111111; --soft:#8a8a8a; --line:#e6e6e6;
+    --is:#2f4b86; --isghost:#b9c3d8; --lm:#9a2b2b; --lmghost:#dcbcbc; --eq:#111111;
+    --sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Apple SD Gothic Neo","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;padding:4px 2px 14px}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.02rem;letter-spacing:-0.01em;margin:4px 2px 2px}
+  .sub{color:var(--soft);font-size:0.78rem;margin:0 2px 10px}
+  svg{display:block;width:100%;height:auto;touch-action:none}
+  .axis{stroke:var(--ink);stroke-width:1.2}
+  .tickline{stroke:var(--line);stroke-width:1}
+  .is{stroke:var(--is);stroke-width:2.4;fill:none}
+  .isghost{stroke:var(--isghost);stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+  .lm{stroke:var(--lm);stroke-width:2.4;fill:none}
+  .lmghost{stroke:var(--lmghost);stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+  .peg{stroke:var(--ink);stroke-width:1.3;stroke-dasharray:7 4}
+  .lbl{font-family:var(--sans);font-size:12.5px;fill:var(--ink)}
+  .lbl.is{fill:var(--is)} .lbl.lm{fill:var(--lm)} .lbl.soft{fill:var(--soft)}
+  .axlbl{font-size:12px;fill:var(--soft)}
+  .eqpt{fill:var(--eq);stroke:#fff;stroke-width:1.5}
+  .eqpt0{fill:#fff;stroke:var(--soft);stroke-width:1.5}
+  .guide{stroke:var(--soft);stroke-width:1;stroke-dasharray:3 3}
+  .controls{margin-top:12px;display:grid;gap:9px}
+  .ctl-label{font-size:0.74rem;color:var(--soft);margin-bottom:-3px}
+  .btns{display:flex;flex-wrap:wrap;gap:6px}
+  button{font-family:var(--sans);font-size:0.77rem;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+  button:hover{border-color:var(--soft)}
+  button.on{border-color:var(--ink);font-weight:600}
+  .readout{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px 16px}
+  .readout div{font-size:0.82rem;display:flex;justify-content:space-between;gap:6px}
+  .readout .k{color:var(--soft)}
+  .readout .v{font-variant-numeric:tabular-nums;font-weight:600}
+  .state{margin-top:11px;font-size:0.84rem;background:#f7f7f5;border-radius:8px;padding:9px 11px}
+  .state b{font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin:6px 2px 0;font-size:0.74rem;color:var(--soft)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .sw{width:16px;height:0;border-top-width:2.4px;border-top-style:solid;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>먼델-플레밍 모형: 정책분석</h1>
+  <p class="sub">소국 개방경제의 IS-LM. 가로축은 소득 <i>Y</i>, 세로축은 환율 <i>e</i>(국내화폐 한 단위당 외국화폐, 높을수록 평가절상). IS*는 우하향, LM*은 수직이다. 환율제도와 정책을 바꿔 보자. 교재 문제의 경제: IS* <i>Y</i> = 1600 − 200<i>e</i>, LM*은 <i>Y</i> = 1200에서 수직.</p>
+
+  <svg id="chart" viewBox="0 0 560 440" role="img" aria-label="먼델-플레밍 모형 그래프"></svg>
+
+  <div class="legend">
+    <span><i class="sw" style="border-color:#2f4b86"></i>IS* (재화시장)</span>
+    <span><i class="sw" style="border-color:#9a2b2b"></i>LM* (화폐시장)</span>
+    <span><i class="sw" style="border-color:#b9c3d8"></i>이동 전</span>
+  </div>
+
+  <div class="controls">
+    <div>
+      <div class="ctl-label">환율제도</div>
+      <div class="btns">
+        <button id="rFloat" class="on">변동환율제</button>
+        <button id="rFixed">고정환율제</button>
+      </div>
+    </div>
+    <div>
+      <div class="ctl-label">정책</div>
+      <div class="btns">
+        <button id="pBase" class="on">기준</button>
+        <button id="pFiscal">확장 재정정책</button>
+        <button id="pMoney">확장 금융정책</button>
+        <button id="pTrade">수입규제</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="readout">
+    <div><span class="k">환율 e</span><span class="v" id="rE">2.0</span></div>
+    <div><span class="k">소득 Y</span><span class="v" id="rY">1200</span></div>
+    <div><span class="k">순수출 NX</span><span class="v" id="rNX">100</span></div>
+  </div>
+
+  <div class="state" id="state"></div>
+</div>
+
+<script>
+(function(){
+  var W=560,Hh=440, ML=52,MR=70,MT=24,MB=44;
+  var PW=W-ML-MR, PH=Hh-MT-MB;
+  var YMIN=700, YMAX=1900, EMAX=6, EBAR=2;
+  var svg=document.getElementById('chart');
+  var NS="http://www.w3.org/2000/svg";
+  var regime='float', policy='base';
+
+  function x(Y){ return ML + ((Y-YMIN)/(YMAX-YMIN))*PW; }
+  function y(e){ return MT + PH - (e/EMAX)*PH; }
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  function txt(s,a){ var e=el('text',a); e.textContent=s; return e; }
+
+  function cfg(reg,pol){
+    var G=200, NXa=200, MP=1000;
+    if(pol==='fiscal') G=250;
+    if(pol==='trade') NXa=250;
+    if(pol==='monetary') MP=1200;
+    var Ylm;
+    if(reg==='float'){ Ylm = MP + 200; }
+    else { // fixed: CB sets M to hold e=EBAR; monetary policy is reversed (no effect)
+      if(pol==='monetary'){ G=200; NXa=200; }
+      Ylm = 4*G + 4*NXa - 200*EBAR;
+    }
+    var isc = 4*G + 4*NXa;            // IS*: Y = isc - 200e
+    var estar = (isc - Ylm)/200;
+    var nx = NXa - 50*estar;
+    return {G:G,NXa:NXa,MP:MP,Ylm:Ylm,isc:isc,e:estar,Y:Ylm,NX:nx};
+  }
+  // IS* as polyline: e from 0..EMAX, Y=isc-200e, clip to window
+  function isPath(isc){
+    var pts=[],n=120;
+    for(var i=0;i<=n;i++){ var ev=(i/n)*EMAX, Yv=isc-200*ev;
+      if(Yv<YMIN||Yv>YMAX) continue; pts.push(x(Yv).toFixed(1)+","+y(ev).toFixed(1)); }
+    return pts.length?"M"+pts.join(" L"):"";
+  }
+
+  function draw(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var c=cfg(regime,policy), base=cfg(regime,'base');
+    // grid
+    for(var g=900;g<YMAX;g+=300){ svg.appendChild(el('line',{x1:x(g),y1:MT,x2:x(g),y2:MT+PH,class:'tickline'})); }
+    for(var s=1;s<EMAX;s++){ svg.appendChild(el('line',{x1:ML,y1:y(s),x2:ML+PW,y2:y(s),class:'tickline'})); }
+    svg.appendChild(el('line',{x1:ML,y1:MT,x2:ML,y2:MT+PH,class:'axis'}));
+    svg.appendChild(el('line',{x1:ML,y1:MT+PH,x2:ML+PW,y2:MT+PH,class:'axis'}));
+    svg.appendChild(txt('환율 e',{x:ML-8,y:MT+8,class:'axlbl','text-anchor':'end'}));
+    svg.appendChild(txt('소득, 생산량 Y',{x:ML+PW,y:MT+PH+30,class:'axlbl','text-anchor':'end'}));
+    for(var s2=1;s2<EMAX;s2++){ svg.appendChild(txt(String(s2),{x:ML-6,y:y(s2)+4,class:'axlbl','text-anchor':'end'})); }
+    for(var g2=900;g2<YMAX;g2+=300){ svg.appendChild(txt(String(g2),{x:x(g2),y:MT+PH+16,class:'axlbl','text-anchor':'middle'})); }
+
+    // peg line (fixed regime)
+    if(regime==='fixed'){
+      svg.appendChild(el('line',{x1:ML,y1:y(EBAR),x2:ML+PW,y2:y(EBAR),class:'peg'}));
+      svg.appendChild(txt('고정환율',{x:ML+4,y:y(EBAR)-5,class:'lbl soft'}));
+    }
+
+    // ghosts (baseline curves) if changed
+    var shiftedIS = Math.abs(c.isc-base.isc)>0.5;
+    var shiftedLM = Math.abs(c.Ylm-base.Ylm)>0.5;
+    if(shiftedIS) svg.appendChild(el('path',{d:isPath(base.isc),class:'isghost'}));
+    if(shiftedLM){ svg.appendChild(el('line',{x1:x(base.Ylm),y1:MT,x2:x(base.Ylm),y2:MT+PH,class:'lmghost'})); }
+
+    // IS* and LM*
+    svg.appendChild(el('path',{d:isPath(c.isc),class:'is'}));
+    svg.appendChild(el('line',{x1:x(c.Ylm),y1:MT,x2:x(c.Ylm),y2:MT+PH,class:'lm'}));
+
+    // labels
+    var isLe=Math.min((c.isc-(YMAX-30))/200>0?(c.isc-(YMAX-30))/200:0.3, EMAX-0.5);
+    var isLy=0.5, isLx=c.isc-200*isLy; if(isLx>YMAX-20){ isLx=YMAX-20; isLy=(c.isc-isLx)/200; }
+    svg.appendChild(txt('IS*',{x:x(isLx)+3,y:y(isLy)+4,class:'lbl is'}));
+    svg.appendChild(txt('LM*',{x:x(c.Ylm),y:MT-6,class:'lbl lm','text-anchor':'middle'}));
+
+    // baseline eq hollow when shifted
+    if(shiftedIS||shiftedLM){ svg.appendChild(el('circle',{cx:x(base.Y),cy:y(base.e),r:4.3,class:'eqpt0'})); }
+    // current eq + guides
+    var ex=x(c.Y), ey=y(Math.max(0,Math.min(EMAX,c.e)));
+    svg.appendChild(el('line',{x1:ML,y1:ey,x2:ex,y2:ey,class:'guide'}));
+    svg.appendChild(el('line',{x1:ex,y1:ey,x2:ex,y2:MT+PH,class:'guide'}));
+    svg.appendChild(el('circle',{cx:ex,cy:ey,r:5,class:'eqpt'}));
+
+    // readouts
+    document.getElementById('rE').textContent=c.e.toFixed(1);
+    document.getElementById('rY').textContent=Math.round(c.Y);
+    document.getElementById('rNX').textContent=Math.round(c.NX);
+
+    // state
+    var reword = regime==='float'?'변동환율제':'고정환율제';
+    var msg;
+    if(policy==='base'){
+      msg='<b>'+reword+' · 기준.</b> IS*와 LM*이 만나는 점에서 환율 e = 2, 소득 Y = 1200, 순수출 NX = 100이 정해진다. 정책을 눌러 효과를 비교해 보자.';
+    } else if(policy==='fiscal'){
+      if(regime==='float') msg='<b>변동환율제 · 확장 재정정책.</b> 정부지출을 늘리면 IS*가 오른쪽으로 옮긴다. 자본이 들어와 환율이 2에서 3으로 평가절상되고, 그만큼 순수출이 100에서 50으로 밀려난다. 소득은 1200 그대로다. 재정정책은 생산량을 바꾸지 못한다.';
+      else msg='<b>고정환율제 · 확장 재정정책.</b> IS*가 오른쪽으로 옮겨 환율에 상승 압력이 생긴다. 환율을 2로 묶으려고 중앙은행이 통화를 풀어 LM*도 오른쪽으로 옮긴다. 소득이 1200에서 1400으로 는다. 재정정책이 매우 효과적이다.';
+    } else if(policy==='monetary'){
+      if(regime==='float') msg='<b>변동환율제 · 확장 금융정책.</b> 통화공급이 늘어 LM*이 오른쪽으로 옮긴다. 환율이 2에서 1로 평가절하되어 순수출이 100에서 150으로 늘고, 소득이 1200에서 1400으로 는다. 금융정책이 생산량을 움직인다.';
+      else msg='<b>고정환율제 · 확장 금융정책.</b> 통화를 풀면 환율이 내려가려 하는데, 환율을 2로 묶으려면 중앙은행이 그만큼 통화를 다시 거둬들여야 한다. LM*이 제자리로 돌아와 아무것도 변하지 않는다. 금융정책을 쓸 수 없다.';
+    } else {
+      if(regime==='float') msg='<b>변동환율제 · 수입규제.</b> 관세나 쿼터로 순수출 곡선이 밖으로 옮겨 IS*가 오른쪽으로 간다. 환율이 2에서 3으로 평가절상되어, 수입이 줄어든 만큼 수출도 줄어 순수출은 100 그대로다. 소득도 불변이다. 수입규제는 무역적자를 못 줄인다.';
+      else msg='<b>고정환율제 · 수입규제.</b> IS*가 오른쪽으로 옮겨 환율 상승 압력이 생기고, 환율을 묶으려 중앙은행이 통화를 풀어 LM*도 오른쪽으로 간다. 소득이 1400으로 늘고 순수출도 150으로 는다. 다만 이 이득은 다른 나라의 희생을 바탕으로 한다.';
+    }
+    document.getElementById('state').innerHTML=msg;
+  }
+
+  function setRegime(r){ regime=r;
+    document.getElementById('rFloat').classList.toggle('on',r==='float');
+    document.getElementById('rFixed').classList.toggle('on',r==='fixed');
+    draw();
+  }
+  function setPolicy(p){ policy=p;
+    ['pBase','pFiscal','pMoney','pTrade'].forEach(function(id){ document.getElementById(id).classList.remove('on'); });
+    document.getElementById({base:'pBase',fiscal:'pFiscal',monetary:'pMoney',trade:'pTrade'}[p]).classList.add('on');
+    draw();
+  }
+  document.getElementById('rFloat').addEventListener('click',function(){setRegime('float');});
+  document.getElementById('rFixed').addEventListener('click',function(){setRegime('fixed');});
+  document.getElementById('pBase').addEventListener('click',function(){setPolicy('base');});
+  document.getElementById('pFiscal').addEventListener('click',function(){setPolicy('fiscal');});
+  document.getElementById('pMoney').addEventListener('click',function(){setPolicy('monetary');});
+  document.getElementById('pTrade').addEventListener('click',function(){setPolicy('trade');});
+  draw();
+})();
+</script>
+</body>
+</html>

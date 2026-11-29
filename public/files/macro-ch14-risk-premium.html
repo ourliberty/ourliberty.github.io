@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이자율 차이</title>
+<style>
+  :root{
+    --paper:#ffffff; --ink:#111111; --soft:#8a8a8a; --line:#e6e6e6;
+    --is:#2f4b86; --isghost:#b9c3d8; --lm:#9a2b2b; --lmghost:#dcbcbc; --eq:#111111;
+    --sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Apple SD Gothic Neo","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;padding:4px 2px 14px}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.02rem;margin:4px 2px 2px}
+  .sub{color:var(--soft);font-size:0.78rem;margin:0 2px 10px}
+  svg{display:block;width:100%;height:auto;touch-action:none}
+  .axis{stroke:var(--ink);stroke-width:1.2}
+  .tickline{stroke:var(--line);stroke-width:1}
+  .is{stroke:var(--is);stroke-width:2.4;fill:none}
+  .isghost{stroke:var(--isghost);stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+  .lm{stroke:var(--lm);stroke-width:2.4;fill:none}
+  .lmghost{stroke:var(--lmghost);stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+  .lbl{font-size:12.5px;fill:var(--ink)}
+  .lbl.is{fill:var(--is)} .lbl.lm{fill:var(--lm)} .lbl.soft{fill:var(--soft)}
+  .axlbl{font-size:12px;fill:var(--soft)}
+  .eqpt{fill:var(--eq);stroke:#fff;stroke-width:1.5}
+  .eqpt0{fill:#fff;stroke:var(--soft);stroke-width:1.5}
+  .guide{stroke:var(--soft);stroke-width:1;stroke-dasharray:3 3}
+  .controls{margin-top:12px}
+  .row .top{display:flex;justify-content:space-between;align-items:baseline}
+  .row label{font-size:0.86rem;font-weight:500}
+  .row .val{font-size:0.82rem;color:var(--is);font-variant-numeric:tabular-nums;font-weight:600}
+  .row .hint{font-size:0.72rem;color:var(--soft)}
+  input[type=range]{width:100%;accent-color:var(--is);height:22px}
+  .readout{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;
+    display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px 12px}
+  .readout div{font-size:0.82rem;display:flex;justify-content:space-between;gap:5px}
+  .readout .k{color:var(--soft)}
+  .readout .v{font-variant-numeric:tabular-nums;font-weight:600}
+  .state{margin-top:11px;font-size:0.84rem;background:#f7f7f5;border-radius:8px;padding:9px 11px}
+  .state b{font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin:6px 2px 0;font-size:0.74rem;color:var(--soft)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .sw{width:16px;height:0;border-top-width:2.4px;border-top-style:solid;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>이자율 차이: 위험할증의 상승</h1>
+  <p class="sub">국가위험이 커지거나 화폐가치 하락이 예상되면 국내이자율은 세계이자율보다 위험할증 <i>θ</i>만큼 높아진다(<i>r</i> = <i>r*</i> + <i>θ</i>). 이자율이 오르면 투자가 줄어 IS*는 왼쪽으로, 통화수요가 줄어 LM*은 오른쪽으로 옮긴다. θ를 올려 보자.</p>
+
+  <svg id="chart" viewBox="0 0 560 420" role="img" aria-label="위험할증과 먼델-플레밍 그래프"></svg>
+
+  <div class="legend">
+    <span><i class="sw" style="border-color:#2f4b86"></i>IS*</span>
+    <span><i class="sw" style="border-color:#9a2b2b"></i>LM*</span>
+    <span><i class="sw" style="border-color:#b9c3d8"></i>θ = 0</span>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <div class="top"><label for="mT">위험할증 θ (퍼센트포인트)</label><span class="val" id="vT">0.0</span></div>
+      <input type="range" id="mT" min="0" max="3" value="0" step="0.1">
+      <span class="hint">θ가 커지면 국내이자율이 오른다. IS*는 왼쪽, LM*은 오른쪽으로 옮겨 환율이 평가절하된다.</span>
+    </div>
+  </div>
+
+  <div class="readout">
+    <div><span class="k">θ</span><span class="v" id="rT">0.0</span></div>
+    <div><span class="k">이자율 r</span><span class="v" id="rR">5.0</span></div>
+    <div><span class="k">환율 e</span><span class="v" id="rE">2.0</span></div>
+    <div><span class="k">소득 Y</span><span class="v" id="rY">1200</span></div>
+  </div>
+
+  <div class="state" id="state"></div>
+</div>
+
+<script>
+(function(){
+  var W=560,Hh=420, ML=52,MR=70,MT=24,MB=44;
+  var PW=W-ML-MR, PH=Hh-MT-MB;
+  var YMIN=900, YMAX=1700, EMAX=5;
+  var svg=document.getElementById('chart');
+  var NS="http://www.w3.org/2000/svg";
+
+  function x(Y){ return ML + ((Y-YMIN)/(YMAX-YMIN))*PW; }
+  function y(e){ return MT + PH - (e/EMAX)*PH; }
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  function txt(s,a){ var e=el('text',a); e.textContent=s; return e; }
+  // IS*: Y = 1600 - 80θ - 200e ; LM*: Y = 1200 + 40θ
+  function isc(th){ return 1600 - 80*th; }
+  function ylm(th){ return 1200 + 40*th; }
+  function eqv(th){ var Y=ylm(th), e=(isc(th)-Y)/200; return {Y:Y, e:e, r:5+th, NX:200-50*e}; }
+  function isPath(c){
+    var pts=[],n=120;
+    for(var i=0;i<=n;i++){ var ev=(i/n)*EMAX, Yv=c-200*ev;
+      if(Yv<YMIN||Yv>YMAX) continue; pts.push(x(Yv).toFixed(1)+","+y(ev).toFixed(1)); }
+    return pts.length?"M"+pts.join(" L"):"";
+  }
+
+  function draw(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var th=+document.getElementById('mT').value;
+    var c=eqv(th), c0=eqv(0);
+    for(var g=1000;g<YMAX;g+=200){ svg.appendChild(el('line',{x1:x(g),y1:MT,x2:x(g),y2:MT+PH,class:'tickline'})); }
+    for(var s=1;s<EMAX;s++){ svg.appendChild(el('line',{x1:ML,y1:y(s),x2:ML+PW,y2:y(s),class:'tickline'})); }
+    svg.appendChild(el('line',{x1:ML,y1:MT,x2:ML,y2:MT+PH,class:'axis'}));
+    svg.appendChild(el('line',{x1:ML,y1:MT+PH,x2:ML+PW,y2:MT+PH,class:'axis'}));
+    svg.appendChild(txt('환율 e',{x:ML-8,y:MT+8,class:'axlbl','text-anchor':'end'}));
+    svg.appendChild(txt('소득, 생산량 Y',{x:ML+PW,y:MT+PH+30,class:'axlbl','text-anchor':'end'}));
+    for(var s2=1;s2<EMAX;s2++){ svg.appendChild(txt(String(s2),{x:ML-6,y:y(s2)+4,class:'axlbl','text-anchor':'end'})); }
+    for(var g2=1000;g2<YMAX;g2+=200){ svg.appendChild(txt(String(g2),{x:x(g2),y:MT+PH+16,class:'axlbl','text-anchor':'middle'})); }
+
+    if(th>0.001){
+      svg.appendChild(el('path',{d:isPath(isc(0)),class:'isghost'}));
+      svg.appendChild(el('line',{x1:x(ylm(0)),y1:MT,x2:x(ylm(0)),y2:MT+PH,class:'lmghost'}));
+    }
+    svg.appendChild(el('path',{d:isPath(isc(th)),class:'is'}));
+    svg.appendChild(el('line',{x1:x(ylm(th)),y1:MT,x2:x(ylm(th)),y2:MT+PH,class:'lm'}));
+    // labels
+    var isLy=0.5, isLx=isc(th)-200*isLy; if(isLx>YMAX-20){isLx=YMAX-20; isLy=(isc(th)-isLx)/200;}
+    svg.appendChild(txt('IS*',{x:x(isLx)+3,y:y(isLy)+4,class:'lbl is'}));
+    svg.appendChild(txt('LM*',{x:x(ylm(th)),y:MT-6,class:'lbl lm','text-anchor':'middle'}));
+
+    if(th>0.001){ svg.appendChild(el('circle',{cx:x(c0.Y),cy:y(c0.e),r:4.3,class:'eqpt0'})); }
+    var ex=x(c.Y), ey=y(Math.max(0,Math.min(EMAX,c.e)));
+    svg.appendChild(el('line',{x1:ML,y1:ey,x2:ex,y2:ey,class:'guide'}));
+    svg.appendChild(el('line',{x1:ex,y1:ey,x2:ex,y2:MT+PH,class:'guide'}));
+    svg.appendChild(el('circle',{cx:ex,cy:ey,r:5,class:'eqpt'}));
+
+    document.getElementById('vT').textContent=th.toFixed(1);
+    document.getElementById('rT').textContent=th.toFixed(1);
+    document.getElementById('rR').textContent=(5+th).toFixed(1);
+    document.getElementById('rE').textContent=c.e.toFixed(2);
+    document.getElementById('rY').textContent=Math.round(c.Y);
+
+    var msg;
+    if(th<0.001){
+      msg='<b>위험할증이 없는 경우.</b> 국내이자율이 세계이자율 5와 같아 환율 e = 2, 소득 Y = 1200이다. θ를 올려 국가위험이 커질 때를 보자.';
+    }else{
+      msg='<b>위험할증 θ = '+th.toFixed(1)+'.</b> 국내이자율이 '+(5+th).toFixed(1)+'로 올라 투자가 줄어 IS*가 왼쪽으로, 통화수요가 줄어 LM*이 오른쪽으로 옮긴다. 환율이 '+c.e.toFixed(2)+'로 평가절하되고 소득은 '+Math.round(c.Y)+'로 는다. 환율이 내리며 늘어난 순수출이, 이자율이 올라 줄어든 투자보다 크기 때문이다. 다만 중앙은행이 평가절하를 막으려 통화를 줄이거나 물가가 오르면 소득은 오히려 줄 수 있다.';
+    }
+    document.getElementById('state').innerHTML=msg;
+  }
+  document.getElementById('mT').addEventListener('input',draw);
+  draw();
+})();
+</script>
+</body>
+</html>

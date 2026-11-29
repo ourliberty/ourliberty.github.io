@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>불가능한 삼위일체</title>
+<style>
+  :root{
+    --paper:#ffffff; --ink:#111111; --soft:#8a8a8a; --line:#e6e6e6;
+    --keep:#2f4b86; --drop:#9a2b2b; --dim:#cfcfcf;
+    --sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Apple SD Gothic Neo","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;padding:4px 2px 14px}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.02rem;margin:4px 2px 2px}
+  .sub{color:var(--soft);font-size:0.78rem;margin:0 2px 10px}
+  svg{display:block;width:100%;height:auto;touch-action:none}
+  .edge{stroke:var(--dim);stroke-width:2.4;fill:none}
+  .edge.active{stroke:var(--keep);stroke-width:4}
+  .vtx{fill:#fff;stroke:var(--ink);stroke-width:2}
+  .vtx.keep{fill:var(--keep);stroke:var(--keep)}
+  .vtx.drop{fill:#fff;stroke:var(--drop);stroke-dasharray:3 3}
+  .vlbl{font-size:13.5px;font-weight:600;fill:var(--ink)}
+  .vlbl.keep{fill:var(--keep)} .vlbl.drop{fill:var(--drop)}
+  .tag{font-size:12px;fill:var(--soft)}
+  .tag.active{fill:var(--ink);font-weight:600}
+  .controls{margin-top:12px}
+  .btns{display:flex;flex-wrap:wrap;gap:6px}
+  button{font-family:var(--sans);font-size:0.78rem;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer}
+  button:hover{border-color:var(--soft)}
+  button.on{border-color:var(--ink);font-weight:600}
+  .state{margin-top:11px;font-size:0.84rem;background:#f7f7f5;border-radius:8px;padding:9px 11px}
+  .state b{font-weight:600}
+  .state .drop{color:var(--drop);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>불가능한 삼위일체</h1>
+  <p class="sub">한 나라는 자유로운 자본이동, 독립적 통화정책, 고정환율제를 동시에 가질 수 없다. 셋 중 둘만 고르고 나머지 하나는 포기해야 한다. 각 나라가 무엇을 골랐는지 눌러 보자.</p>
+
+  <svg id="chart" viewBox="0 0 560 430" role="img" aria-label="불가능한 삼위일체 삼각형"></svg>
+
+  <div class="controls">
+    <div class="btns">
+      <button id="b0" class="on">전체</button>
+      <button id="bUS">미국</button>
+      <button id="bHK">홍콩</button>
+      <button id="bCN">중국</button>
+    </div>
+  </div>
+
+  <div class="state" id="state"></div>
+</div>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  var svg=document.getElementById('chart');
+  // vertices
+  var V={
+    cap:{x:280,y:72,  name:'자유로운 자본이동', anchor:'middle', dy:-16},
+    mon:{x:96, y:348, name:'독립적 통화정책',   anchor:'start',  dy:26, dx:-8},
+    fix:{x:464,y:348, name:'고정환율제',        anchor:'end',    dy:26, dx:8}
+  };
+  // options: keep two vertices, drop one
+  var OPT={
+    us:{keep:['cap','mon'], drop:'fix', label:'미국', give:'고정환율제(변동환율제를 택함)',
+        desc:'자유로운 자본이동과 독립적 통화정책을 지키는 대신 환율을 고정하지 않는다. 통화정책으로 물가와 고용을 다스리고 환율은 시장에 맡긴다.'},
+    hk:{keep:['cap','fix'], drop:'mon', label:'홍콩', give:'독립적 통화정책',
+        desc:'자본이동과 고정환율제를 지키는 대신 독립적 통화정책을 포기한다. 환율을 묶는 데 통화정책이 묶여 버려, 미국 금리를 따라갈 수밖에 없다.'},
+    cn:{keep:['mon','fix'], drop:'cap', label:'중국(과거)', give:'자유로운 자본이동',
+        desc:'독립적 통화정책과 고정환율제를 지키는 대신 자본이동을 통제한다. 돈이 국경을 자유로이 드나들지 못하게 막아야 둘을 함께 쥘 수 있다.'}
+  };
+  var sel=null;
+
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  function txt(s,a){ var e=el('text',a); e.textContent=s; return e; }
+
+  function edgeActive(o,a,b){ // is edge a-b the kept edge of option o?
+    if(!o) return false; var k=OPT[o].keep;
+    return (k.indexOf(a)>=0 && k.indexOf(b)>=0);
+  }
+
+  function draw(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var o=sel;
+    // edges
+    var edges=[['cap','mon'],['cap','fix'],['mon','fix']];
+    edges.forEach(function(e){
+      var a=V[e[0]], b=V[e[1]];
+      var cls='edge'+(edgeActive(o,e[0],e[1])?' active':'');
+      svg.appendChild(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:cls}));
+    });
+    // option tag near the active edge midpoint
+    if(o){
+      var k=OPT[o].keep, a=V[k[0]], b=V[k[1]];
+      var mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+      // nudge the tag toward the triangle centroid
+      var cx=(V.cap.x+V.mon.x+V.fix.x)/3, cy=(V.cap.y+V.mon.y+V.fix.y)/3;
+      var tx=mx+(cx-mx)*0.22, ty=my+(cy-my)*0.22;
+      svg.appendChild(txt(OPT[o].label, {x:tx,y:ty+4,class:'tag active','text-anchor':'middle'}));
+    }
+    // vertices + labels
+    for(var key in V){
+      var v=V[key], role='';
+      if(o){ if(OPT[o].drop===key) role='drop'; else role='keep'; }
+      svg.appendChild(el('circle',{cx:v.x,cy:v.y,r:9,class:'vtx'+(role?' '+role:'')}));
+      var lx=v.x+(v.dx||0), ly=v.y+v.dy;
+      svg.appendChild(txt(v.name,{x:lx,y:ly,class:'vlbl'+(role?' '+role:''),'text-anchor':v.anchor}));
+    }
+
+    // state text
+    var msg;
+    if(!o){
+      msg='세 꼭짓점 가운데 어느 둘을 이을지가 그 나라의 선택이다. 이은 변의 두 꼭짓점은 지키고, 마주 보는 꼭짓점은 포기한다. 아래에서 나라를 골라 보자.';
+    }else{
+      var O=OPT[o];
+      msg='<b>'+O.label+'.</b> '+O.desc+' 포기하는 것은 <span class="drop">'+O.give+'</span>이다.';
+    }
+    document.getElementById('state').innerHTML=msg;
+  }
+
+  function setSel(s){ sel=s;
+    [['b0',null],['bUS','us'],['bHK','hk'],['bCN','cn']].forEach(function(p){
+      document.getElementById(p[0]).classList.toggle('on', p[1]===s);
+    });
+    draw();
+  }
+  document.getElementById('b0').addEventListener('click',function(){setSel(null);});
+  document.getElementById('bUS').addEventListener('click',function(){setSel('us');});
+  document.getElementById('bHK').addEventListener('click',function(){setSel('hk');});
+  document.getElementById('bCN').addEventListener('click',function(){setSel('cn');});
+  draw();
+})();
+</script>
+</body>
+</html>

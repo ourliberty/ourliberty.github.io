@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정책효과 요약표</title>
+<style>
+  :root{
+    --paper:#ffffff; --ink:#111111; --soft:#8a8a8a; --line:#e6e6e6;
+    --up:#2f4b86; --down:#9a2b2b; --zero:#9a9a9a; --head:#f4f4f2;
+    --sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Apple SD Gothic Neo","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;padding:4px 2px 12px}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.0rem;margin:4px 2px 2px}
+  .sub{color:var(--soft);font-size:0.77rem;margin:0 2px 12px}
+  table{width:100%;border-collapse:collapse;font-size:0.88rem}
+  th,td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line)}
+  thead th{font-weight:600;font-size:0.8rem;background:var(--head)}
+  thead tr.g th{border-bottom:1px solid #d8d8d4}
+  .policy{text-align:left;font-weight:500;font-size:0.84rem;white-space:nowrap}
+  .reg-float{border-left:1px solid var(--line)}
+  .reg-fixed{border-left:2px solid #d8d8d4}
+  .v{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.0rem}
+  .up{color:var(--up)} .down{color:var(--down)} .zero{color:var(--zero);font-weight:500}
+  .legend{margin-top:11px;font-size:0.76rem;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 14px}
+  .legend b{font-weight:700}
+  .legend .up{color:var(--up)} .legend .down{color:var(--down)} .legend .zero{color:var(--zero)}
+  .note{margin-top:10px;font-size:0.82rem;background:#f7f7f5;border-radius:8px;padding:9px 11px}
+  .colY{color:var(--soft);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>먼델-플레밍 모형: 정책효과 요약</h1>
+  <p class="sub">완전자본이동 소국 개방경제에서 세 정책이 소득 <i>Y</i>, 환율 <i>e</i>, 순수출 <i>NX</i>에 미치는 효과. 환율제도에 따라 결과가 갈린다.</p>
+
+  <table>
+    <thead>
+      <tr class="g">
+        <th rowspan="2" class="policy">정책</th>
+        <th colspan="3" class="reg-float">변동환율제</th>
+        <th colspan="3" class="reg-fixed">고정환율제</th>
+      </tr>
+      <tr>
+        <th class="reg-float">Y</th><th>e</th><th>NX</th>
+        <th class="reg-fixed">Y</th><th>e</th><th>NX</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="policy">확장 재정정책</td>
+        <td class="reg-float v zero">0</td><td class="v up">↑</td><td class="v down">↓</td>
+        <td class="reg-fixed v up">↑</td><td class="v zero">0</td><td class="v zero">0</td>
+      </tr>
+      <tr>
+        <td class="policy">확장 금융정책</td>
+        <td class="reg-float v up">↑</td><td class="v down">↓</td><td class="v up">↑</td>
+        <td class="reg-fixed v zero">0</td><td class="v zero">0</td><td class="v zero">0</td>
+      </tr>
+      <tr>
+        <td class="policy">수입규제</td>
+        <td class="reg-float v zero">0</td><td class="v up">↑</td><td class="v zero">0</td>
+        <td class="reg-fixed v up">↑</td><td class="v zero">0</td><td class="v up">↑</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="legend">
+    <span><b class="up">↑</b> 증가</span>
+    <span><b class="down">↓</b> 감소</span>
+    <span><b class="zero">0</b> 불변</span>
+    <span>e가 높을수록 평가절상</span>
+  </div>
+
+  <div class="note">재정정책은 변동환율제에서 환율만 올리고 소득은 못 바꾸지만, 고정환율제에서는 소득을 바꾼다. 금융정책은 정반대로, 변동환율제에서만 소득을 움직인다. 고정환율제에서 금융정책은 환율 유지에 묶여 쓸 수 없다.</div>
+</div>
+</body>
+</html>
