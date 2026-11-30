@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중앙은행 독립성과 인플레이션</title>
+<style>
+  :root{
+    --paper:#ffffff; --ink:#111111; --soft:#8a8a8a; --line:#e6e6e6;
+    --dot:#2f4b86; --trend:#9a2b2b;
+    --sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Apple SD Gothic Neo","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;padding:4px 2px 14px}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.02rem;margin:4px 2px 2px}
+  .sub{color:var(--soft);font-size:0.78rem;margin:0 2px 10px}
+  svg{display:block;width:100%;height:auto}
+  .axis{stroke:var(--ink);stroke-width:1.2}
+  .tickline{stroke:var(--line);stroke-width:1}
+  .trend{stroke:var(--trend);stroke-width:2;stroke-dasharray:6 4}
+  .dot{fill:var(--dot)}
+  .axlbl{font-size:12px;fill:var(--soft)}
+  .clbl{font-size:10.5px;fill:var(--ink)}
+  .note{margin-top:10px;font-size:0.82rem;background:#f7f7f5;border-radius:8px;padding:9px 11px}
+  .note b{font-weight:600}
+  .src{margin-top:7px;font-size:0.72rem;color:var(--soft);margin-left:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>중앙은행의 독립성과 인플레이션</h1>
+  <p class="sub">중앙은행이 정치적 압력에서 독립적일수록 평균 인플레이션이 낮은 경향이 있다. 반면 독립성과 실질경제활동(성장·실업) 사이에는 뚜렷한 관계가 없다. 그래서 독립성은 비용 없이 인플레이션을 낮추는 “무료 점심”에 가깝다.</p>
+
+  <svg id="chart" viewBox="0 0 560 360" role="img" aria-label="중앙은행 독립성과 평균 인플레이션 산점도"></svg>
+
+  <div class="note"><b>독립적일수록 인플레이션이 낮다.</b> 독일·스위스처럼 독립성이 강한 중앙은행을 가진 나라는 평균 인플레이션이 낮고, 뉴질랜드·스페인처럼 독립성이 약한 나라는 높다. 이 발견 때문에 뉴질랜드 같은 나라는 법을 고쳐 중앙은행에 더 큰 독립성을 주었다.</div>
+  <div class="src">자료: Alesina · Summers (1993), 1955~1988년 16개국 평균. 맨큐 교재 그림 17-3을 옮긴 것.</div>
+</div>
+
+<script>
+(function(){
+  var W=560,Hh=360, ML=52,MR=16,MT=22,MB=46;
+  var PW=W-ML-MR, PH=Hh-MT-MB;
+  var XMIN=0.5, XMAX=4.5, YMIN=2, YMAX=9;
+  var svg=document.getElementById('chart');
+  var NS="http://www.w3.org/2000/svg";
+  // [name, independence index, avg inflation, label dx, label dy, anchor]
+  var D=[
+    ['독일',4.0,3.0, -6,4,'end'],
+    ['스위스',4.0,3.1, 8,4,'start'],
+    ['미국',3.5,4.1, 8,4,'start'],
+    ['네덜란드',2.5,4.2, 8,-6,'start'],
+    ['캐나다',2.5,4.5, 8,10,'start'],
+    ['벨기에',2.0,4.6, -8,4,'end'],
+    ['일본',2.5,4.9, 8,4,'start'],
+    ['프랑스',2.0,6.1, -8,11,'end'],
+    ['노르웨이',2.0,6.3, 0,0,''],
+    ['스웨덴',2.0,6.6, 0,0,''],
+    ['덴마크',2.5,6.5, 8,4,'start'],
+    ['오스트레일리아',2.0,6.5, 0,0,''],
+    ['영국',1.9,6.9, 9,2,'start'],
+    ['이탈리아',1.75,7.2, -8,4,'end'],
+    ['뉴질랜드',1.0,7.6, 8,4,'start'],
+    ['스페인',1.5,8.0, 6,-6,'start']
+  ];
+
+  function x(v){ return ML + ((v-XMIN)/(XMAX-XMIN))*PW; }
+  function y(v){ return MT + PH - ((v-YMIN)/(YMAX-YMIN))*PH; }
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  function txt(s,a){ var e=el('text',a); e.textContent=s; return e; }
+
+  // axes + grid
+  for(var g=3;g<=8;g++){ svg.appendChild(el('line',{x1:ML,y1:y(g),x2:ML+PW,y2:y(g),class:'tickline'})); svg.appendChild(txt(g+'%',{x:ML-6,y:y(g)+4,class:'axlbl','text-anchor':'end'})); }
+  svg.appendChild(el('line',{x1:ML,y1:MT,x2:ML,y2:MT+PH,class:'axis'}));
+  svg.appendChild(el('line',{x1:ML,y1:MT+PH,x2:ML+PW,y2:MT+PH,class:'axis'}));
+  svg.appendChild(txt('평균 인플레이션',{x:ML-6,y:MT+6,class:'axlbl','text-anchor':'start'}));
+  svg.appendChild(txt('중앙은행 독립성 지수  (낮음 → 높음)',{x:ML+PW,y:MT+PH+32,class:'axlbl','text-anchor':'end'}));
+
+  // trend line (downward): fit roughly inf = 9.3 - 1.5*idx
+  var x1=0.7, x2=4.3;
+  svg.appendChild(el('line',{x1:x(x1),y1:y(9.3-1.5*x1),x2:x(x2),y2:y(9.3-1.5*x2),class:'trend'}));
+
+  // dots + labels
+  D.forEach(function(d){
+    svg.appendChild(el('circle',{cx:x(d[1]),cy:y(d[2]),r:4.5,class:'dot'}));
+    if(d[5]) svg.appendChild(txt(d[0],{x:x(d[1])+d[3],y:y(d[2])+d[4],class:'clbl','text-anchor':d[5]}));
+  });
+})();
+</script>
+</body>
+</html>

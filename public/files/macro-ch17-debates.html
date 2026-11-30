@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두 정책 논쟁</title>
+<style>
+  :root{
+    --paper:#ffffff; --ink:#111111; --soft:#8a8a8a; --line:#e6e6e6;
+    --a:#2f4b86; --b:#9a2b2b; --head:#f4f4f2;
+    --sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Apple SD Gothic Neo","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;padding:4px 2px 12px}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.0rem;margin:4px 2px 2px}
+  .sub{color:var(--soft);font-size:0.77rem;margin:0 2px 14px}
+  .q{font-family:var(--serif);font-weight:600;font-size:0.9rem;margin:16px 2px 8px}
+  .q:first-of-type{margin-top:4px}
+  .cols{display:grid;grid-template-columns:1fr;gap:10px}
+  .card{border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+  .card h3{margin:0 0 7px;font-size:0.86rem;font-weight:700}
+  .card.a h3{color:var(--a)} .card.b h3{color:var(--b)}
+  .card ul{margin:0;padding-left:16px}
+  .card li{font-size:0.8rem;margin-bottom:5px;line-height:1.45}
+  .card li:last-child{margin-bottom:0}
+  .tag{display:inline-block;font-size:0.68rem;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:5px;font-weight:500;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>안정화 정책의 두 논쟁</h1>
+  <p class="sub">이 장은 두 가지 물음을 다룬다. 정책은 적극적이어야 할까 수동적이어야 할까, 그리고 규칙에 따라야 할까 재량적이어야 할까. 각 입장의 핵심 근거를 정리했다.</p>
+
+  <div class="q">1. 적극적 정책인가, 수동적 정책인가</div>
+  <div class="cols">
+    <div class="card a">
+      <h3>적극적 정책 <span class="tag">찬성</span></h3>
+      <ul>
+        <li>잦은 충격이 생산량과 고용을 불필요하게 흔든다.</li>
+        <li>총수요·총공급 모형이 보여 주듯 재정·금융정책으로 충격을 상쇄해 경제를 안정화할 수 있다.</li>
+        <li>소득세·실업보험 같은 자동안정장치는 시차 없이 작동한다.</li>
+      </ul>
+    </div>
+    <div class="card b">
+      <h3>수동적 정책 <span class="tag">찬성</span></h3>
+      <ul>
+        <li>정책은 길고 일정치 않은 시차를 갖는다. 충격 인식과 시행의 내부시차, 효과가 나타나는 외부시차.</li>
+        <li>효과가 나타나기 전에 여건이 바뀌면 정책이 오히려 경제를 더 불안정하게 만든다.</li>
+        <li>미래 예측이 어렵고, 루카스 비판처럼 정책이 기대를 바꿔 과거 모형의 예측이 빗나갈 수 있다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="q">2. 규칙에 따른 정책인가, 재량적 정책인가</div>
+  <div class="cols">
+    <div class="card a">
+      <h3>재량적 정책 <span class="tag">찬성</span></h3>
+      <ul>
+        <li>예기치 못한 충격에 그때그때 판단으로 유연하게 대응할 수 있다.</li>
+        <li>능력 있고 선의를 가진 정책입안자라면 상황에 맞춰 신축적으로 정책을 쓰는 편이 낫다.</li>
+      </ul>
+    </div>
+    <div class="card b">
+      <h3>규칙에 따른 정책 <span class="tag">찬성</span></h3>
+      <ul>
+        <li>정치과정을 믿기 어렵다. 정보가 부족하거나 사익을 좇는 정치인이 정책을 그르칠 수 있다.</li>
+        <li>재량에는 시간 불일치성이 있다. 발표한 정책을 뒤집고 싶은 유혹이 신뢰성을 무너뜨린다.</li>
+        <li>고정된 규칙을 지키는 것이 신뢰성을 유지하고 시간 불일치를 피하는 길이다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>
