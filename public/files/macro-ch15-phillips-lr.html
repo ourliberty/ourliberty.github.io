@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단기와 장기 필립스 곡선</title>
+<style>
+  :root{
+    --paper:#ffffff; --ink:#111111; --soft:#8a8a8a; --line:#e6e6e6;
+    --pc:#2f4b86; --pcghost:#b9c3d8; --lrpc:#9a2b2b; --eq:#111111;
+    --sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Apple SD Gothic Neo","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;padding:4px 2px 14px}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.02rem;margin:4px 2px 2px}
+  .sub{color:var(--soft);font-size:0.78rem;margin:0 2px 10px}
+  svg{display:block;width:100%;height:auto;touch-action:none}
+  .axis{stroke:var(--ink);stroke-width:1.2}
+  .tickline{stroke:var(--line);stroke-width:1}
+  .pc{stroke:var(--pc);stroke-width:2.4;fill:none}
+  .pcghost{stroke:var(--pcghost);stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+  .lrpc{stroke:var(--lrpc);stroke-width:1.8;stroke-dasharray:7 4}
+  .lbl{font-size:12.5px;fill:var(--ink)}
+  .lbl.pc{fill:var(--pc)} .lbl.lrpc{fill:var(--lrpc)} .lbl.soft{fill:var(--soft)}
+  .axlbl{font-size:12px;fill:var(--soft)}
+  .eqpt{fill:var(--eq);stroke:#fff;stroke-width:1.5}
+  .eqpt0{fill:#fff;stroke:var(--soft);stroke-width:1.5}
+  .guide{stroke:var(--soft);stroke-width:1;stroke-dasharray:3 3}
+  .path{stroke:var(--soft);stroke-width:1.3;stroke-dasharray:2 3;fill:none}
+  .controls{margin-top:12px}
+  .steprow{display:flex;gap:6px;flex-wrap:wrap}
+  button{font-family:var(--sans);font-size:0.78rem;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer}
+  button:hover{border-color:var(--soft)}
+  button.on{border-color:var(--ink);font-weight:600}
+  .readout{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px 16px}
+  .readout div{font-size:0.82rem;display:flex;justify-content:space-between;gap:6px}
+  .readout .k{color:var(--soft)}
+  .readout .v{font-variant-numeric:tabular-nums;font-weight:600}
+  .state{margin-top:11px;font-size:0.84rem;background:#f7f7f5;border-radius:8px;padding:9px 11px}
+  .state b{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>단기와 장기 필립스 곡선</h1>
+  <p class="sub">인플레이션과 실업의 상충은 단기에만 있다. 총수요를 늘려 실업을 자연율 아래로 내리면 인플레이션이 오르지만, 사람들이 기대를 올리면 곡선이 위로 옮겨 실업은 자연율로 돌아오고 인플레이션만 높아진다. 장기 필립스 곡선은 자연율에서 수직이다.</p>
+
+  <svg id="chart" viewBox="0 0 560 430" role="img" aria-label="단기 장기 필립스 곡선 그래프"></svg>
+
+  <div class="controls">
+    <div class="steprow">
+      <button id="st0" class="on">1 · 장기균형 (A)</button>
+      <button id="st1">2 · 단기 확장 (B)</button>
+      <button id="st2">3 · 기대 조정 (C)</button>
+    </div>
+  </div>
+
+  <div class="readout">
+    <div><span class="k">실업 u</span><span class="v" id="rU">5.0</span></div>
+    <div><span class="k">인플레이션 π</span><span class="v" id="rP">3.0</span></div>
+    <div><span class="k">기대 Eπ</span><span class="v" id="rE">3.0</span></div>
+  </div>
+
+  <div class="state" id="state"></div>
+</div>
+
+<script>
+(function(){
+  var W=560,Hh=430, ML=52,MR=74,MT=26,MB=46;
+  var PW=W-ML-MR, PH=Hh-MT-MB;
+  var UMIN=2, UMAX=9, PIMIN=0, PIMAX=8, UN=5, BETA=0.5;
+  var svg=document.getElementById('chart');
+  var NS="http://www.w3.org/2000/svg";
+  var step=0;
+  // A: Eπ=3,u=5,π=3 ; B: Eπ=3,u=3,π=4 ; C: Eπ=4,u=5,π=4
+  var A={u:5,pi:3}, B={u:3,pi:4}, C={u:5,pi:4};
+
+  function x(u){ return ML + ((u-UMIN)/(UMAX-UMIN))*PW; }
+  function y(pi){ return MT + PH - ((pi-PIMIN)/(PIMAX-PIMIN))*PH; }
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  function txt(s,a){ var e=el('text',a); e.textContent=s; return e; }
+  function pifn(u,Ep){ return Ep - BETA*(u-UN); }
+  function pcPath(Ep){
+    var pts=[],n=80;
+    for(var i=0;i<=n;i++){ var uu=UMIN+(i/n)*(UMAX-UMIN), pp=pifn(uu,Ep);
+      if(pp<PIMIN||pp>PIMAX) continue; pts.push(x(uu).toFixed(1)+","+y(pp).toFixed(1)); }
+    return pts.length?"M"+pts.join(" L"):"";
+  }
+
+  function draw(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    for(var g=3;g<UMAX;g+=1){ svg.appendChild(el('line',{x1:x(g),y1:MT,x2:x(g),y2:MT+PH,class:'tickline'})); }
+    for(var s=1;s<PIMAX;s+=1){ svg.appendChild(el('line',{x1:ML,y1:y(s),x2:ML+PW,y2:y(s),class:'tickline'})); }
+    svg.appendChild(el('line',{x1:ML,y1:MT,x2:ML,y2:MT+PH,class:'axis'}));
+    svg.appendChild(el('line',{x1:ML,y1:MT+PH,x2:ML+PW,y2:MT+PH,class:'axis'}));
+    svg.appendChild(txt('인플레이션 π',{x:ML-8,y:MT+8,class:'axlbl','text-anchor':'end'}));
+    svg.appendChild(txt('실업률 u',{x:ML+PW,y:MT+PH+30,class:'axlbl','text-anchor':'end'}));
+    for(var s2=1;s2<PIMAX;s2+=1){ svg.appendChild(txt(String(s2),{x:ML-6,y:y(s2)+4,class:'axlbl','text-anchor':'end'})); }
+    for(var g2=3;g2<UMAX;g2+=1){ svg.appendChild(txt(String(g2),{x:x(g2),y:MT+PH+16,class:'axlbl','text-anchor':'middle'})); }
+
+    // LRPC
+    svg.appendChild(el('line',{x1:x(UN),y1:MT,x2:x(UN),y2:MT+PH,class:'lrpc'}));
+    svg.appendChild(txt('LRPC',{x:x(UN)+4,y:MT+10,class:'lbl lrpc'}));
+    svg.appendChild(txt('자연율',{x:x(UN),y:MT+PH+16,class:'axlbl','text-anchor':'middle'}));
+
+    // SRPC1 (Eπ=3) always; SRPC2 (Eπ=4) at step 2
+    if(step===2){ svg.appendChild(el('path',{d:pcPath(3),class:'pcghost'}));
+      svg.appendChild(txt('SRPC₁',{x:x(UMAX-0.2)+2,y:y(pifn(UMAX-0.2,3))+2,class:'lbl soft','text-anchor':'end'})); }
+    var curEp = (step===2)?4:3;
+    svg.appendChild(el('path',{d:pcPath(curEp),class:'pc'}));
+    svg.appendChild(txt(step===2?'SRPC₂':'SRPC₁',{x:x(UMAX-0.2)+2,y:y(pifn(UMAX-0.2,curEp))+2,class:'lbl pc','text-anchor':'end'}));
+
+    // path A->B->C
+    if(step>=1){ svg.appendChild(el('path',{d:'M'+x(A.u)+','+y(A.pi)+' L'+x(B.u)+','+y(B.pi),class:'path'})); }
+    if(step>=2){ svg.appendChild(el('path',{d:'M'+x(B.u)+','+y(B.pi)+' L'+x(C.u)+','+y(C.pi),class:'path'})); }
+
+    // points
+    function pt(P,label,cls){ svg.appendChild(el('circle',{cx:x(P.u),cy:y(P.pi),r:5,class:cls}));
+      svg.appendChild(txt(label,{x:x(P.u)+8,y:y(P.pi)-7,class:'lbl'})); }
+    // show A always; B at step>=1; C at step 2
+    if(step===0) pt(A,'A','eqpt');
+    else { pt(A,'A','eqpt0');
+      if(step===1) pt(B,'B','eqpt');
+      else { pt(B,'B','eqpt0'); pt(C,'C','eqpt'); }
+    }
+
+    var cur = step===0?A:(step===1?B:C);
+    document.getElementById('rU').textContent=cur.u.toFixed(1);
+    document.getElementById('rP').textContent=cur.pi.toFixed(1);
+    document.getElementById('rE').textContent=(step===2?4:3).toFixed(1);
+
+    var msg;
+    if(step===0) msg='<b>장기균형 (A).</b> 실업이 자연율 5, 인플레이션이 기대와 같은 3이다. 총수요를 늘려 실업을 낮추면 어떻게 되는지 보자.';
+    else if(step===1) msg='<b>단기 확장 (B).</b> 총수요를 늘려 실업을 3으로 낮추면 단기 필립스 곡선 SRPC₁을 따라 올라가 인플레이션이 4로 오른다. 기대는 아직 3이다. 낮은 실업을 높은 인플레이션으로 산 셈이다.';
+    else msg='<b>기대 조정 (C).</b> 사람들이 높아진 인플레이션에 맞춰 기대를 4로 올리면 곡선이 SRPC₂로 위로 옮긴다. 실업은 다시 자연율 5로 돌아오지만 인플레이션은 4에 머문다. 상충은 단기뿐이고, 장기 필립스 곡선은 자연율에서 수직이다.';
+    document.getElementById('state').innerHTML=msg;
+  }
+  function setStep(k){ step=k;
+    ['st0','st1','st2'].forEach(function(id,i){ document.getElementById(id).classList.toggle('on',i===k); });
+    draw();
+  }
+  document.getElementById('st0').addEventListener('click',function(){setStep(0);});
+  document.getElementById('st1').addEventListener('click',function(){setStep(1);});
+  document.getElementById('st2').addEventListener('click',function(){setStep(2);});
+  draw();
+})();
+</script>
+</body>
+</html>

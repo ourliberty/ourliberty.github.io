@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>볼커 디스인플레이션</title>
+<style>
+  :root{
+    --paper:#ffffff; --ink:#111111; --soft:#8a8a8a; --line:#e6e6e6;
+    --accent:#9a2b2b; --head:#f4f4f2;
+    --sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Apple SD Gothic Neo","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;padding:4px 2px 12px}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.0rem;margin:4px 2px 2px}
+  .sub{color:var(--soft);font-size:0.77rem;margin:0 2px 12px}
+  table{width:100%;border-collapse:collapse;font-size:0.86rem}
+  th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}
+  thead th{font-weight:600;font-size:0.8rem;background:var(--head)}
+  .yr{text-align:left;font-weight:500}
+  .v{font-variant-numeric:tabular-nums}
+  .cyc{color:var(--accent);font-weight:600}
+  tbody tr.total td{border-top:1.5px solid #d8d8d4;font-weight:700;background:#faf7f7}
+  .calc{margin-top:12px;font-size:0.84rem;background:#f7f7f5;border-radius:8px;padding:10px 12px;line-height:1.7}
+  .calc b{font-weight:600}
+  .calc .big{font-size:1.05rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>볼커 디스인플레이션의 희생률</h1>
+  <p class="sub">1981년 9.3퍼센트였던 인플레이션은 1985년 3.2퍼센트로 떨어졌다. 연준은 4년에 걸쳐 인플레이션을 6.1퍼센트포인트 낮췄다. 그 대가로 실업률은 자연율(6퍼센트)을 크게 웃돌았다.</p>
+
+  <table>
+    <thead>
+      <tr><th class="yr">연도</th><th>실업률 u</th><th>자연율 uⁿ</th><th>경기순환적 실업 u − uⁿ</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="yr">1982</td><td class="v">9.7%</td><td class="v">6.0%</td><td class="v cyc">3.7%</td></tr>
+      <tr><td class="yr">1983</td><td class="v">9.6%</td><td class="v">6.0%</td><td class="v cyc">3.6%</td></tr>
+      <tr><td class="yr">1984</td><td class="v">7.5%</td><td class="v">6.0%</td><td class="v cyc">1.5%</td></tr>
+      <tr><td class="yr">1985</td><td class="v">7.2%</td><td class="v">6.0%</td><td class="v cyc">1.2%</td></tr>
+      <tr class="total"><td class="yr">합계</td><td class="v"></td><td class="v"></td><td class="v cyc">10.0%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="calc">
+    경기순환적 실업을 다 더하면 <b>10.0퍼센트포인트</b>다. 오쿤의 법칙으로 실업 1퍼센트포인트는 GDP 약 2퍼센트에 해당하므로, 잃어버린 GDP는 10.0 × 2 = <b>20퍼센트</b>다.<br>
+    희생률 = 잃어버린 GDP ÷ 인플레이션 하락폭 = 20 ÷ 6.1 ≈ <span class="big">3.3</span><br>
+    사전에 흔히 쓰던 추정치 5보다 낮다. 연준의 단호함이 어느 정도 기대를 미리 낮춰, 예상보다 적은 비용으로 인플레이션을 잡았다고 볼 수 있다.
+  </div>
+</div>
+</body>
+</html>

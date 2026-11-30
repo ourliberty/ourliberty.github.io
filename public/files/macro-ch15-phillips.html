@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>필립스 곡선</title>
+<style>
+  :root{
+    --paper:#ffffff; --ink:#111111; --soft:#8a8a8a; --line:#e6e6e6;
+    --pc:#2f4b86; --pcghost:#b9c3d8; --lrpc:#9a2b2b; --eq:#111111;
+    --sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Apple SD Gothic Neo","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;padding:4px 2px 14px}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.02rem;margin:4px 2px 2px}
+  .sub{color:var(--soft);font-size:0.78rem;margin:0 2px 10px}
+  svg{display:block;width:100%;height:auto;touch-action:none}
+  .axis{stroke:var(--ink);stroke-width:1.2}
+  .tickline{stroke:var(--line);stroke-width:1}
+  .pc{stroke:var(--pc);stroke-width:2.4;fill:none}
+  .pcghost{stroke:var(--pcghost);stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+  .lrpc{stroke:var(--lrpc);stroke-width:1.6;stroke-dasharray:7 4}
+  .lbl{font-size:12.5px;fill:var(--ink)}
+  .lbl.pc{fill:var(--pc)} .lbl.lrpc{fill:var(--lrpc)} .lbl.soft{fill:var(--soft)}
+  .axlbl{font-size:12px;fill:var(--soft)}
+  .eqpt{fill:var(--eq);stroke:#fff;stroke-width:1.5}
+  .natpt{fill:#fff;stroke:var(--lrpc);stroke-width:1.6}
+  .guide{stroke:var(--soft);stroke-width:1;stroke-dasharray:3 3}
+  .controls{margin-top:12px;display:grid;gap:9px}
+  .row .top{display:flex;justify-content:space-between;align-items:baseline}
+  .row label{font-size:0.85rem;font-weight:500}
+  .row .val{font-size:0.82rem;color:var(--pc);font-variant-numeric:tabular-nums;font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--pc);height:20px}
+  .readout{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;
+    display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px 12px}
+  .readout div{font-size:0.82rem;display:flex;justify-content:space-between;gap:5px}
+  .readout .k{color:var(--soft)}
+  .readout .v{font-variant-numeric:tabular-nums;font-weight:600}
+  .state{margin-top:11px;font-size:0.84rem;background:#f7f7f5;border-radius:8px;padding:9px 11px}
+  .state b{font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin:6px 2px 0;font-size:0.74rem;color:var(--soft)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .sw{width:16px;height:0;border-top-width:2.4px;border-top-style:solid;display:inline-block}
+  .sw.dash{border-top-style:dashed;border-top-width:1.6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>필립스 곡선: 인플레이션과 실업의 상충</h1>
+  <p class="sub">필립스 곡선은 <i>π</i> = <i>Eπ</i> − <i>β</i>(<i>u</i> − <i>u</i><sup>n</sup>) + <i>v</i>이다(교재 수치 β = 0.5, 자연실업률 u<sup>n</sup> = 5). 총수요로 실업 <i>u</i>를 정하면 상충관계를 따라 움직이고, 기대 인플레이션 <i>Eπ</i>나 공급충격 <i>v</i>가 바뀌면 곡선 전체가 움직인다.</p>
+
+  <svg id="chart" viewBox="0 0 560 420" role="img" aria-label="필립스 곡선 그래프"></svg>
+
+  <div class="legend">
+    <span><i class="sw" style="border-color:#2f4b86"></i>단기 필립스 곡선</span>
+    <span><i class="sw dash" style="border-color:#9a2b2b"></i>자연실업률</span>
+    <span><i class="sw" style="border-color:#b9c3d8"></i>이동 전</span>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <div class="top"><label for="mU">실업률 u (총수요가 정함)</label><span class="val" id="vU">5.0</span></div>
+      <input type="range" id="mU" min="2" max="10" value="5" step="0.1">
+    </div>
+    <div class="row">
+      <div class="top"><label for="mE">기대 인플레이션 Eπ</label><span class="val" id="vE">3.0</span></div>
+      <input type="range" id="mE" min="0" max="6" value="3" step="0.1">
+    </div>
+    <div class="row">
+      <div class="top"><label for="mV">공급충격 v</label><span class="val" id="vV">0.0</span></div>
+      <input type="range" id="mV" min="-2" max="3" value="0" step="0.1">
+    </div>
+  </div>
+
+  <div class="readout">
+    <div><span class="k">실업 u</span><span class="v" id="rU">5.0</span></div>
+    <div><span class="k">인플레이션 π</span><span class="v" id="rP">3.0</span></div>
+    <div><span class="k">기대 Eπ</span><span class="v" id="rE">3.0</span></div>
+    <div><span class="k">자연율 uⁿ</span><span class="v">5.0</span></div>
+  </div>
+
+  <div class="state" id="state"></div>
+</div>
+
+<script>
+(function(){
+  var W=560,Hh=420, ML=52,MR=74,MT=24,MB=44;
+  var PW=W-ML-MR, PH=Hh-MT-MB;
+  var UMIN=2, UMAX=10, PIMIN=-2, PIMAX=11, UN=5, BETA=0.5;
+  var svg=document.getElementById('chart');
+  var NS="http://www.w3.org/2000/svg";
+
+  function x(u){ return ML + ((u-UMIN)/(UMAX-UMIN))*PW; }
+  function y(pi){ return MT + PH - ((pi-PIMIN)/(PIMAX-PIMIN))*PH; }
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  function txt(s,a){ var e=el('text',a); e.textContent=s; return e; }
+  function pifn(u,Ep,v){ return Ep - BETA*(u-UN) + v; }
+  function pcPath(Ep,v){
+    var pts=[],n=100;
+    for(var i=0;i<=n;i++){ var uu=UMIN+(i/n)*(UMAX-UMIN), pp=pifn(uu,Ep,v);
+      if(pp<PIMIN||pp>PIMAX) continue; pts.push(x(uu).toFixed(1)+","+y(pp).toFixed(1)); }
+    return pts.length?"M"+pts.join(" L"):"";
+  }
+
+  function draw(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var u=+document.getElementById('mU').value, Ep=+document.getElementById('mE').value, v=+document.getElementById('mV').value;
+    var pi=pifn(u,Ep,v);
+    // grid
+    for(var g=3;g<UMAX;g+=1){ svg.appendChild(el('line',{x1:x(g),y1:MT,x2:x(g),y2:MT+PH,class:'tickline'})); }
+    for(var s=0;s<PIMAX;s+=2){ svg.appendChild(el('line',{x1:ML,y1:y(s),x2:ML+PW,y2:y(s),class:'tickline'})); }
+    svg.appendChild(el('line',{x1:ML,y1:MT,x2:ML,y2:MT+PH,class:'axis'}));
+    svg.appendChild(el('line',{x1:ML,y1:y(0),x2:ML+PW,y2:y(0),class:'axis'}));
+    svg.appendChild(txt('인플레이션 π',{x:4,y:MT-8,class:'axlbl','text-anchor':'start'}));
+    svg.appendChild(txt('실업률 u',{x:ML+PW,y:MT+PH+30,class:'axlbl','text-anchor':'end'}));
+    for(var s2=0;s2<=PIMAX-1;s2+=2){ svg.appendChild(txt(String(s2),{x:ML-6,y:y(s2)+4,class:'axlbl','text-anchor':'end'})); }
+    for(var g2=3;g2<UMAX;g2+=1){ svg.appendChild(txt(String(g2),{x:x(g2),y:y(0)+16,class:'axlbl','text-anchor':'middle'})); }
+
+    // LRPC vertical at natural rate
+    svg.appendChild(el('line',{x1:x(UN),y1:MT,x2:x(UN),y2:MT+PH,class:'lrpc'}));
+    svg.appendChild(txt('자연율',{x:x(UN),y:MT-2,class:'lbl lrpc','text-anchor':'middle'}));
+
+    // ghost baseline (Eπ=3, v=0) if shifted
+    if(Math.abs(Ep-3)>0.05||Math.abs(v)>0.05){ svg.appendChild(el('path',{d:pcPath(3,0),class:'pcghost'})); }
+    // current SRPC
+    svg.appendChild(el('path',{d:pcPath(Ep,v),class:'pc'}));
+    svg.appendChild(txt('SRPC',{x:x(UMAX-0.3)+2,y:y(pifn(UMAX-0.3,Ep,v))+4,class:'lbl pc','text-anchor':'end'}));
+
+    // natural-rate point (u=uⁿ, π=Eπ+v)
+    var np=pifn(UN,Ep,v);
+    svg.appendChild(el('circle',{cx:x(UN),cy:y(Math.max(PIMIN,Math.min(PIMAX,np))),r:4.3,class:'natpt'}));
+    // operating point + guides
+    var ex=x(u), ey=y(Math.max(PIMIN,Math.min(PIMAX,pi)));
+    svg.appendChild(el('line',{x1:ML,y1:ey,x2:ex,y2:ey,class:'guide'}));
+    svg.appendChild(el('line',{x1:ex,y1:ey,x2:ex,y2:y(0),class:'guide'}));
+    svg.appendChild(el('circle',{cx:ex,cy:ey,r:5,class:'eqpt'}));
+
+    document.getElementById('vU').textContent=u.toFixed(1);
+    document.getElementById('vE').textContent=Ep.toFixed(1);
+    document.getElementById('vV').textContent=v.toFixed(1);
+    document.getElementById('rU').textContent=u.toFixed(1);
+    document.getElementById('rP').textContent=pi.toFixed(1);
+    document.getElementById('rE').textContent=Ep.toFixed(1);
+
+    var parts=[];
+    if(u<UN-0.05) parts.push('실업이 자연율보다 낮아(u &lt; uⁿ) 인플레이션이 기대보다 높다. 수요견인 인플레이션이다');
+    else if(u>UN+0.05) parts.push('실업이 자연율보다 높아 인플레이션이 기대보다 낮다');
+    else parts.push('실업이 자연율과 같아 인플레이션이 기대와 같다');
+    if(v>0.05) parts.push('공급충격 v가 양이라 곡선이 위로 올라가 비용상승 인플레이션이 더해진다');
+    else if(v<-0.05) parts.push('공급충격 v가 음이라 곡선이 아래로 내려간다');
+    var msg='<b>지금 상태.</b> '+parts.join('. ')+'. 실업 u = '+u.toFixed(1)+'일 때 인플레이션은 '+pi.toFixed(1)+'이다.';
+    document.getElementById('state').innerHTML=msg;
+  }
+  ['mU','mE','mV'].forEach(function(id){ document.getElementById(id).addEventListener('input',draw); });
+  draw();
+})();
+</script>
+</body>
+</html>

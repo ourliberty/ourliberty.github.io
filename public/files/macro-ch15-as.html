@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단기 총공급곡선</title>
+<style>
+  :root{
+    --paper:#ffffff; --ink:#111111; --soft:#8a8a8a; --line:#e6e6e6;
+    --ad:#2f4b86; --adghost:#b9c3d8; --sras:#9a2b2b; --srasghost:#dcbcbc; --lras:#111111; --eq:#111111;
+    --sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Apple SD Gothic Neo","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;padding:4px 2px 14px}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.02rem;margin:4px 2px 2px}
+  .sub{color:var(--soft);font-size:0.78rem;margin:0 2px 10px}
+  svg{display:block;width:100%;height:auto;touch-action:none}
+  .axis{stroke:var(--ink);stroke-width:1.2}
+  .tickline{stroke:var(--line);stroke-width:1}
+  .ad{stroke:var(--ad);stroke-width:2.4;fill:none}
+  .adghost{stroke:var(--adghost);stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+  .sras{stroke:var(--sras);stroke-width:2.4;fill:none}
+  .srasghost{stroke:var(--srasghost);stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+  .lras{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:7 4}
+  .lbl{font-size:12.5px;fill:var(--ink)}
+  .lbl.ad{fill:var(--ad)} .lbl.sras{fill:var(--sras)} .lbl.soft{fill:var(--soft)}
+  .axlbl{font-size:12px;fill:var(--soft)}
+  .eqpt{fill:var(--eq);stroke:#fff;stroke-width:1.5}
+  .eqpt0{fill:#fff;stroke:var(--soft);stroke-width:1.5}
+  .guide{stroke:var(--soft);stroke-width:1;stroke-dasharray:3 3}
+  .controls{margin-top:12px}
+  .steprow{display:flex;gap:6px;flex-wrap:wrap}
+  button{font-family:var(--sans);font-size:0.78rem;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+  button:hover{border-color:var(--soft)}
+  button.on{border-color:var(--ink);font-weight:600}
+  .readout{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px 16px}
+  .readout div{font-size:0.82rem;display:flex;justify-content:space-between;gap:6px}
+  .readout .k{color:var(--soft)}
+  .readout .v{font-variant-numeric:tabular-nums;font-weight:600}
+  .state{margin-top:11px;font-size:0.84rem;background:#f7f7f5;border-radius:8px;padding:9px 11px}
+  .state b{font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin:6px 2px 0;font-size:0.74rem;color:var(--soft)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .sw{width:16px;height:0;border-top-width:2.4px;border-top-style:solid;display:inline-block}
+  .sw.dash{border-top-style:dashed;border-top-width:1.6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>단기 총공급곡선: Y = Ȳ + α(P − EP)</h1>
+  <p class="sub">단기 총공급곡선은 실제 물가 <i>P</i>가 기대 물가 <i>EP</i>를 넘을 때 생산량이 자연율 <i>Ȳ</i>를 넘는다는 관계다. 유리한 수요충격이 오면 단기에 <i>P</i> &gt; <i>EP</i>가 되어 생산량이 자연율을 넘지만, 기대 물가가 조정되면 곡선이 올라가 생산량이 자연율로 돌아온다. 자연율 Ȳ = 1000, α = 50으로 둔다.</p>
+
+  <svg id="chart" viewBox="0 0 560 430" role="img" aria-label="단기 총공급곡선 AD-AS 그래프"></svg>
+
+  <div class="legend">
+    <span><i class="sw" style="border-color:#2f4b86"></i>AD</span>
+    <span><i class="sw" style="border-color:#9a2b2b"></i>SRAS</span>
+    <span><i class="sw dash" style="border-color:#111"></i>LRAS</span>
+  </div>
+
+  <div class="controls">
+    <div class="steprow">
+      <button id="st0" class="on">1 · 장기균형 (A)</button>
+      <button id="st1">2 · 수요충격, 단기 (B)</button>
+      <button id="st2">3 · 기대 조정, 장기 (C)</button>
+    </div>
+  </div>
+
+  <div class="readout">
+    <div><span class="k">물가 P</span><span class="v" id="rP">5.0</span></div>
+    <div><span class="k">기대물가 EP</span><span class="v" id="rEP">5.0</span></div>
+    <div><span class="k">소득 Y</span><span class="v" id="rY">1000</span></div>
+  </div>
+
+  <div class="state" id="state"></div>
+</div>
+
+<script>
+(function(){
+  var W=560,Hh=430, ML=52,MR=70,MT=24,MB=46;
+  var PW=W-ML-MR, PH=Hh-MT-MB;
+  var YMIN=700, YMAX=1300, PMIN=3, PMAX=10, YBAR=1000, ALPHA=50;
+  var svg=document.getElementById('chart');
+  var NS="http://www.w3.org/2000/svg";
+  var step=0;
+  // AD: Y = ADc - 100P ; SRAS: Y = YBAR + ALPHA*(P-EP)
+  // step0: ADc=1500, EP=5 -> (1000,5)
+  // step1: ADc=1800, EP=5 -> (1100,7)
+  // step2: ADc=1800, EP=8 -> (1000,8)
+  function cfg(s){ if(s===0) return {ADc:1500,EP:5}; if(s===1) return {ADc:1800,EP:5}; return {ADc:1800,EP:8}; }
+
+  function x(Y){ return ML + ((Y-YMIN)/(YMAX-YMIN))*PW; }
+  function y(P){ return MT + PH - ((P-PMIN)/(PMAX-PMIN))*PH; }
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  function txt(s,a){ var e=el('text',a); e.textContent=s; return e; }
+  function adPath(ADc){ var pts=[],n=80; for(var i=0;i<=n;i++){ var P=PMIN+(i/n)*(PMAX-PMIN), Y=ADc-100*P; if(Y<YMIN||Y>YMAX) continue; pts.push(x(Y).toFixed(1)+","+y(P).toFixed(1)); } return pts.length?"M"+pts.join(" L"):""; }
+  function srasPath(EP){ var pts=[],n=80; for(var i=0;i<=n;i++){ var P=PMIN+(i/n)*(PMAX-PMIN), Y=YBAR+ALPHA*(P-EP); if(Y<YMIN||Y>YMAX) continue; pts.push(x(Y).toFixed(1)+","+y(P).toFixed(1)); } return pts.length?"M"+pts.join(" L"):""; }
+  function eqv(c){ // AD: Y=ADc-100P ; SRAS: Y=YBAR+ALPHA(P-EP) -> solve
+    var P=(c.ADc - YBAR + ALPHA*c.EP)/(100+ALPHA); var Y=c.ADc-100*P; return {P:P,Y:Y};
+  }
+
+  function draw(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var c=cfg(step), c0=cfg(0), e=eqv(c), e0=eqv(c0);
+    for(var g=800;g<=1200;g+=100){ svg.appendChild(el('line',{x1:x(g),y1:MT,x2:x(g),y2:MT+PH,class:'tickline'})); }
+    for(var s=4;s<PMAX;s+=1){ svg.appendChild(el('line',{x1:ML,y1:y(s),x2:ML+PW,y2:y(s),class:'tickline'})); }
+    svg.appendChild(el('line',{x1:ML,y1:MT,x2:ML,y2:MT+PH,class:'axis'}));
+    svg.appendChild(el('line',{x1:ML,y1:MT+PH,x2:ML+PW,y2:MT+PH,class:'axis'}));
+    svg.appendChild(txt('물가 P',{x:ML-8,y:MT+8,class:'axlbl','text-anchor':'end'}));
+    svg.appendChild(txt('소득, 생산량 Y',{x:ML+PW,y:MT+PH+30,class:'axlbl','text-anchor':'end'}));
+    for(var s2=4;s2<PMAX;s2+=1){ svg.appendChild(txt(String(s2),{x:ML-6,y:y(s2)+4,class:'axlbl','text-anchor':'end'})); }
+    for(var g2=800;g2<=1200;g2+=100){ svg.appendChild(txt(g2===YBAR?'Ȳ':String(g2),{x:x(g2),y:MT+PH+16,class:'axlbl','text-anchor':'middle'})); }
+
+    // LRAS
+    svg.appendChild(el('line',{x1:x(YBAR),y1:MT,x2:x(YBAR),y2:MT+PH,class:'lras'}));
+    svg.appendChild(txt('LRAS',{x:x(YBAR)+4,y:MT+10,class:'lbl soft'}));
+
+    // ghosts
+    if(step>=1){ svg.appendChild(el('path',{d:adPath(c0.ADc),class:'adghost'})); }
+    if(step===2){ svg.appendChild(el('path',{d:srasPath(5),class:'srasghost'})); }
+    // AD, SRAS
+    svg.appendChild(el('path',{d:adPath(c.ADc),class:'ad'}));
+    svg.appendChild(el('path',{d:srasPath(c.EP),class:'sras'}));
+    svg.appendChild(txt('AD',{x:x(Math.max(YMIN+20,c.ADc-100*(PMAX-0.3)))+4,y:y(PMAX-0.3)+2,class:'lbl ad'}));
+    svg.appendChild(txt('SRAS',{x:x(Math.min(YMAX-10,YBAR+ALPHA*((PMAX-0.3)-c.EP)))+4,y:y(PMAX-0.3)+2,class:'lbl sras'}));
+
+    // initial eq hollow
+    if(step>=1){ svg.appendChild(el('circle',{cx:x(e0.Y),cy:y(e0.P),r:4.3,class:'eqpt0'})); svg.appendChild(txt('A',{x:x(e0.Y)-10,y:y(e0.P)+4,class:'lbl soft'})); }
+    // current eq
+    var ex=x(e.Y), ey=y(e.P);
+    svg.appendChild(el('line',{x1:ML,y1:ey,x2:ex,y2:ey,class:'guide'}));
+    svg.appendChild(el('line',{x1:ex,y1:ey,x2:ex,y2:MT+PH,class:'guide'}));
+    svg.appendChild(el('circle',{cx:ex,cy:ey,r:5,class:'eqpt'}));
+    svg.appendChild(txt(['A','B','C'][step],{x:ex+8,y:ey-7,class:'lbl'}));
+
+    document.getElementById('rP').textContent=e.P.toFixed(1);
+    document.getElementById('rEP').textContent=c.EP.toFixed(1);
+    document.getElementById('rY').textContent=Math.round(e.Y);
+
+    var msg;
+    if(step===0) msg='<b>장기균형 (A).</b> 실제 물가와 기대 물가가 같아(P = EP = 5) 생산량이 자연율 Ȳ = 1000에 있다. 유리한 수요충격이 오면 어떻게 되는지 보자.';
+    else if(step===1) msg='<b>수요충격, 단기 (B).</b> 총수요가 늘어 AD가 오른쪽으로 옮긴다. 기대 물가는 아직 5인데 실제 물가가 7로 올라, P &gt; EP가 되어 생산량이 1100으로 자연율을 넘는다. 사람들이 물가를 예상보다 낮게 봤기 때문이다.';
+    else msg='<b>기대 조정, 장기 (C).</b> 사람들이 높아진 물가에 맞춰 기대 물가를 8로 올리면 SRAS가 위로 옮긴다. 다시 P = EP가 되어 생산량이 자연율 1000으로 돌아오고, 물가만 8로 높아진 채 남는다.';
+    document.getElementById('state').innerHTML=msg;
+  }
+  function setStep(k){ step=k; ['st0','st1','st2'].forEach(function(id,i){ document.getElementById(id).classList.toggle('on',i===k); }); draw(); }
+  document.getElementById('st0').addEventListener('click',function(){setStep(0);});
+  document.getElementById('st1').addEventListener('click',function(){setStep(1);});
+  document.getElementById('st2').addEventListener('click',function(){setStep(2);});
+  draw();
+})();
+</script>
+</body>
+</html>

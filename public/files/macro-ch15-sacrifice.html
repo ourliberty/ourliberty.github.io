@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디스인플레이션과 희생률</title>
+<style>
+  :root{
+    --paper:#ffffff; --ink:#111111; --soft:#8a8a8a; --line:#e6e6e6;
+    --bar:#9a2b2b; --barlo:#dcbcbc; --nat:#2f4b86;
+    --sans:"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    --serif:"Apple SD Gothic Neo","Noto Serif KR",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;padding:4px 2px 14px}
+  .wrap{max-width:620px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:600;font-size:1.02rem;margin:4px 2px 2px}
+  .sub{color:var(--soft);font-size:0.78rem;margin:0 2px 10px}
+  svg{display:block;width:100%;height:auto;touch-action:none}
+  .axis{stroke:var(--ink);stroke-width:1.2}
+  .tickline{stroke:var(--line);stroke-width:1}
+  .natline{stroke:var(--nat);stroke-width:1.5;stroke-dasharray:6 4}
+  .bar{fill:var(--barlo)}
+  .barhi{fill:var(--bar)}
+  .axlbl{font-size:12px;fill:var(--soft)}
+  .barlbl{font-size:11px;fill:var(--ink);font-variant-numeric:tabular-nums}
+  .lbl{font-size:12.5px;fill:var(--ink)}
+  .lbl.nat{fill:var(--nat)}
+  .controls{margin-top:12px;display:grid;gap:9px}
+  .row .top{display:flex;justify-content:space-between;align-items:baseline}
+  .row label{font-size:0.85rem;font-weight:500}
+  .row .val{font-size:0.82rem;color:var(--bar);font-variant-numeric:tabular-nums;font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--bar);height:20px}
+  .readout{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px 14px}
+  .readout div{font-size:0.82rem;display:flex;justify-content:space-between;gap:6px}
+  .readout .k{color:var(--soft)}
+  .readout .v{font-variant-numeric:tabular-nums;font-weight:600}
+  .state{margin-top:11px;font-size:0.84rem;background:#f7f7f5;border-radius:8px;padding:9px 11px}
+  .state b{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>디스인플레이션과 희생률</h1>
+  <p class="sub">인플레이션을 낮추려면 총수요를 줄여 실업을 자연율(5) 위로 올려야 한다. 교재 필립스 곡선 <i>π</i> − <i>π</i>₋₁ = −0.5(<i>u</i> − 5)와 오쿤의 법칙(실업 1%p당 GDP 2%)을 쓴다. 디스인플레이션을 몇 해에 나눠 할지 바꿔 보자. 총비용은 같고 집중되느냐 분산되느냐만 달라진다.</p>
+
+  <svg id="chart" viewBox="0 0 560 380" role="img" aria-label="디스인플레이션 실업 막대그래프"></svg>
+
+  <div class="controls">
+    <div class="row">
+      <div class="top"><label for="mD">디스인플레이션 폭 Δπ (%포인트)</label><span class="val" id="vD">4.0</span></div>
+      <input type="range" id="mD" min="2" max="5" value="4" step="0.5">
+    </div>
+    <div class="row">
+      <div class="top"><label for="mN">나눠 하는 기간 N (년)</label><span class="val" id="vN">1</span></div>
+      <input type="range" id="mN" min="1" max="5" value="1" step="1">
+    </div>
+  </div>
+
+  <div class="readout">
+    <div><span class="k">연간 실업 u</span><span class="v" id="rU">13.0</span></div>
+    <div><span class="k">총 GDP 손실</span><span class="v" id="rG">16%</span></div>
+    <div><span class="k">희생률</span><span class="v" id="rS">4.0</span></div>
+  </div>
+
+  <div class="state" id="state"></div>
+</div>
+
+<script>
+(function(){
+  var W=560,Hh=380, ML=48,MR=20,MT=22,MB=40;
+  var PW=W-ML-MR, PH=Hh-MT-MB;
+  var UMAX=16, UN=5, BETA=0.5, OKUN=2;
+  var svg=document.getElementById('chart');
+  var NS="http://www.w3.org/2000/svg";
+
+  function y(u){ return MT + PH - (u/UMAX)*PH; }
+  function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+  function txt(s,a){ var e=el('text',a); e.textContent=s; return e; }
+
+  function draw(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var D=+document.getElementById('mD').value, N=+document.getElementById('mN').value;
+    var cycTotal = D/BETA;               // cumulative cyclical unemployment = Δπ/β
+    var cycPer = cycTotal/N;              // per year
+    var u = UN + cycPer;
+    var gdpTotal = cycTotal*OKUN;        // total GDP loss %
+    var sac = gdpTotal/D;                // sacrifice ratio
+
+    // y grid + axis
+    for(var g=4;g<=UMAX;g+=4){ svg.appendChild(el('line',{x1:ML,y1:y(g),x2:ML+PW,y2:y(g),class:'tickline'})); svg.appendChild(txt(String(g),{x:ML-6,y:y(g)+4,class:'axlbl','text-anchor':'end'})); }
+    svg.appendChild(el('line',{x1:ML,y1:MT,x2:ML,y2:MT+PH,class:'axis'}));
+    svg.appendChild(el('line',{x1:ML,y1:MT+PH,x2:ML+PW,y2:MT+PH,class:'axis'}));
+    svg.appendChild(txt('실업률 u',{x:4,y:MT-8,class:'axlbl','text-anchor':'start'}));
+    svg.appendChild(txt('연도',{x:ML+PW,y:MT+PH+28,class:'axlbl','text-anchor':'end'}));
+
+    // bars
+    var slot = PW/(N+ (N>1?0.0:0));
+    var bw = Math.min(64, (PW/N)*0.55);
+    for(var i=0;i<N;i++){
+      var cx = ML + (PW/N)*(i+0.5);
+      var uy = y(Math.min(u,UMAX));
+      // low part (0..UN) and high part (UN..u)
+      svg.appendChild(el('rect',{x:cx-bw/2,y:y(UN),width:bw,height:(MT+PH)-y(UN),class:'bar'}));
+      svg.appendChild(el('rect',{x:cx-bw/2,y:uy,width:bw,height:y(UN)-uy,class:'barhi'}));
+      svg.appendChild(txt(u.toFixed(1),{x:cx,y:uy-5,class:'barlbl','text-anchor':'middle'}));
+      svg.appendChild(txt((i+1)+'년',{x:cx,y:MT+PH+16,class:'axlbl','text-anchor':'middle'}));
+    }
+    // natural rate line
+    svg.appendChild(el('line',{x1:ML,y1:y(UN),x2:ML+PW,y2:y(UN),class:'natline'}));
+    svg.appendChild(txt('자연율 5',{x:ML+PW-2,y:y(UN)-5,class:'lbl nat','text-anchor':'end'}));
+
+    document.getElementById('vD').textContent=D.toFixed(1);
+    document.getElementById('vN').textContent=N;
+    document.getElementById('rU').textContent=u.toFixed(1);
+    document.getElementById('rG').textContent=Math.round(gdpTotal)+'%';
+    document.getElementById('rS').textContent=sac.toFixed(1);
+
+    var msg='<b>'+N+'년에 걸쳐 인플레이션을 '+D.toFixed(1)+'%포인트 낮추기.</b> 해마다 실업을 자연율보다 '+cycPer.toFixed(1)+'%포인트 높은 '+u.toFixed(1)+'로 올려야 한다. 오쿤의 법칙으로 환산한 총 GDP 손실은 '+Math.round(gdpTotal)+'퍼센트이고, 희생률은 '+sac.toFixed(1)+'이다. ';
+    if(N===1) msg+='한 해에 몰아서 치르는 급속한 방식이다.';
+    else msg+='여러 해에 나누면 해마다의 고통은 작아지지만 총비용은 같다.';
+    document.getElementById('state').innerHTML=msg;
+  }
+  document.getElementById('mD').addEventListener('input',draw);
+  document.getElementById('mN').addEventListener('input',draw);
+  draw();
+})();
+</script>
+</body>
+</html>
