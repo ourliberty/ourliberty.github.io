@@ -195,6 +195,48 @@ $$
 
 실질화폐잔고 수요량은 이자율과 음의 관계, 소득과 양의 관계에 있다. 소득이 늘면 통화수요곡선이 오른쪽으로 이동하고, 공급이 고정되어 있으므로 균형이자율이 오른다. 즉 소득이 높을수록 화폐시장을 균형으로 만드는 이자율이 높다. 이 관계를 요약한 LM 곡선은 우상향한다.
 
+<figure style="margin:1.7rem 0;">
+<svg viewBox="0 0 470 300" role="img" aria-label="화폐시장에서 LM 곡선 도출" style="width:100%;max-width:470px;display:block;margin:0 auto;border:1px solid #ececec;border-radius:10px;background:#ffffff;font-family:system-ui,-apple-system,sans-serif;">
+  <!-- 왼쪽: 화폐시장 -->
+  <line x1="55" y1="255" x2="227" y2="255" stroke="#334155" stroke-width="1.4"/>
+  <line x1="55" y1="255" x2="55" y2="22" stroke="#334155" stroke-width="1.4"/>
+  <polygon points="229,255 221,251 221,259" fill="#334155"/>
+  <polygon points="55,20 51,28 59,28" fill="#334155"/>
+  <text x="46" y="20" font-size="11" fill="#334155">r</text>
+  <text x="150" y="273" font-size="10" fill="#334155" text-anchor="end">M/P</text>
+  <text x="60" y="250" font-size="10.5" fill="#94a3b8">① 화폐시장</text>
+  <line x1="155" y1="255" x2="155" y2="42" stroke="#dc2626" stroke-width="2"/>
+  <text x="128" y="40" font-size="10.5" fill="#dc2626">(M/P)ˢ</text>
+  <line x1="95" y1="123" x2="205" y2="244" stroke="#0891b2" stroke-width="1.9"/>
+  <text x="188" y="238" font-size="10" fill="#0891b2">L(Y₁)</text>
+  <line x1="95" y1="57" x2="215" y2="189" stroke="#16a34a" stroke-width="1.9"/>
+  <text x="96" y="52" font-size="10" fill="#16a34a">L(Y₂), Y₂&gt;Y₁</text>
+  <circle cx="155" cy="189" r="3.2" fill="#111111"/>
+  <circle cx="155" cy="123" r="3.2" fill="#111111"/>
+  <!-- 오른쪽: LM 곡선 -->
+  <line x1="262" y1="255" x2="436" y2="255" stroke="#334155" stroke-width="1.4"/>
+  <line x1="262" y1="255" x2="262" y2="22" stroke="#334155" stroke-width="1.4"/>
+  <polygon points="438,255 430,251 430,259" fill="#334155"/>
+  <polygon points="262,20 258,28 266,28" fill="#334155"/>
+  <text x="430" y="272" font-size="10.5" fill="#334155" text-anchor="end">소득 Y</text>
+  <text x="365" y="250" font-size="10.5" fill="#94a3b8">② LM 곡선</text>
+  <line x1="304" y1="215" x2="398" y2="97" stroke="#7c3aed" stroke-width="2"/>
+  <text x="401" y="96" font-size="11" fill="#7c3aed">LM</text>
+  <circle cx="325" cy="189" r="3.2" fill="#111111"/>
+  <circle cx="377" cy="123" r="3.2" fill="#111111"/>
+  <!-- r 수평 연결선 -->
+  <line x1="155" y1="189" x2="325" y2="189" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="155" y1="123" x2="377" y2="123" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="43" y="193" font-size="11" fill="#334155">r₁</text>
+  <text x="43" y="127" font-size="11" fill="#334155">r₂</text>
+  <line x1="325" y1="189" x2="325" y2="255" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="377" y1="123" x2="377" y2="255" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="319" y="270" font-size="11" fill="#334155">Y₁</text>
+  <text x="371" y="270" font-size="11" fill="#334155">Y₂</text>
+</svg>
+<figcaption style="color:#999999;font-size:0.8rem;text-align:center;margin-top:0.5rem;">LM 곡선의 도출. 소득이 Y₁에서 Y₂로 늘면 화폐수요가 오른쪽으로 옮겨(L(Y₁)→L(Y₂)), 공급이 고정이므로 균형이자율이 r₁에서 r₂로 오른다. 오른쪽 칸에 (Y₁, r₁)과 (Y₂, r₂)를 이으면 우상향하는 LM 곡선이 된다.</figcaption>
+</figure>
+
 LM 곡선은 실질화폐잔고의 공급이 일정하게 주어진 경우에 도출되었다. 따라서 통화공급이 변하면 LM 곡선이 이동한다. 중앙은행이 통화공급을 늘리면 각 소득수준에서 균형이자율이 내려, LM 곡선은 오른쪽으로 이동한다. 물가가 내려 실질잔고가 늘어도 마찬가지다. 통화공급이 줄면 LM 곡선은 왼쪽으로 이동한다.
 
 ## 단기균형: IS-LM
@@ -354,6 +396,70 @@ IS-LM 모형을 세운 목표는 경제활동의 단기 변동을 분석하는 �
 ## 정책분석
 
 IS-LM 모형으로 재정정책과 금융정책의 효과를 분석할 수 있다. 정부구매가 늘면 IS가 승수 $1/(1 - MPC)$에 정부구매 증가를 곱한 만큼 오른쪽으로 이동한다. 소득과 이자율이 함께 오른다. 그런데 이자율 상승이 투자를 줄이므로, 최종 소득 증가는 케인즈 교차가 주는 승수효과보다 작다. 이자율이 투자를 밀어내는 이 현상을 구축효과라 한다. 조세가 줄면 가처분소득이 늘어 소비가 늘고 IS가 오른쪽으로 이동하는데, 소비자가 줄어든 조세의 일부를 저축하므로 이동 폭은 같은 크기의 정부구매보다 작다. 통화공급이 늘면 LM이 오른쪽으로 이동해 이자율이 내리고, 투자가 늘어 소득이 증가한다. 앞의 IS-LM 그래프에서 G와 T, M을 움직여 이 이동들을 직접 확인할 수 있다.
+
+<figure style="margin:1.7rem 0;">
+<svg viewBox="0 0 440 320" role="img" aria-label="재정정책 확대와 구축효과" style="width:100%;max-width:450px;display:block;margin:0 auto;border:1px solid #ececec;border-radius:10px;background:#ffffff;font-family:system-ui,-apple-system,sans-serif;">
+  <line x1="60" y1="270" x2="412" y2="270" stroke="#334155" stroke-width="1.5"/>
+  <line x1="60" y1="270" x2="60" y2="22" stroke="#334155" stroke-width="1.5"/>
+  <polygon points="414,270 405,266 405,274" fill="#334155"/>
+  <polygon points="60,20 56,29 64,29" fill="#334155"/>
+  <text x="404" y="288" font-size="12" fill="#334155" text-anchor="end">소득 Y</text>
+  <text x="56" y="18" font-size="12" fill="#334155">이자율 r</text>
+  <line x1="192" y1="224" x2="357" y2="109" stroke="#7c3aed" stroke-width="2"/>
+  <text x="360" y="107" font-size="11" fill="#7c3aed">LM</text>
+  <line x1="142" y1="143" x2="307" y2="258" stroke="#2563eb" stroke-width="2"/>
+  <text x="310" y="263" font-size="11" fill="#2563eb">IS₁</text>
+  <line x1="192" y1="120" x2="340" y2="224" stroke="#16a34a" stroke-width="2"/>
+  <text x="343" y="226" font-size="11" fill="#16a34a">IS₂</text>
+  <line x1="225" y1="201" x2="307" y2="201" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="266" y1="172" x2="266" y2="270" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="307" y1="201" x2="307" y2="270" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <circle cx="225" cy="201" r="3.6" fill="#111111"/>
+  <circle cx="266" cy="172" r="3.6" fill="#111111"/>
+  <circle cx="307" cy="201" r="3.6" fill="#dc2626"/>
+  <text x="210" y="198" font-size="12" fill="#111111">A</text>
+  <text x="270" y="168" font-size="12" fill="#111111">B</text>
+  <text x="311" y="198" font-size="12" fill="#dc2626">B′</text>
+  <line x1="266" y1="286" x2="307" y2="286" stroke="#b45309" stroke-width="1.5"/>
+  <polygon points="265,286 272,283 272,289" fill="#b45309"/>
+  <polygon points="308,286 301,283 301,289" fill="#b45309"/>
+  <text x="252" y="302" font-size="10.5" fill="#b45309">구축효과</text>
+</svg>
+<figcaption style="color:#999999;font-size:0.8rem;text-align:center;margin-top:0.5rem;">재정확대와 구축효과. 정부구매가 늘어 IS₁→IS₂로 오른쪽 이동한다. 이자율이 그대로라면 케인즈 교차의 승수만큼 B′까지 늘겠지만, 소득이 늘며 이자율이 올라 투자가 줄기 때문에 실제 균형은 B에 그친다. B′와 B의 소득 차이가 구축효과다.</figcaption>
+</figure>
+
+<figure style="margin:1.7rem 0;">
+<svg viewBox="0 0 440 320" role="img" aria-label="금융정책 확대의 효과" style="width:100%;max-width:450px;display:block;margin:0 auto;border:1px solid #ececec;border-radius:10px;background:#ffffff;font-family:system-ui,-apple-system,sans-serif;">
+  <line x1="60" y1="270" x2="412" y2="270" stroke="#334155" stroke-width="1.5"/>
+  <line x1="60" y1="270" x2="60" y2="22" stroke="#334155" stroke-width="1.5"/>
+  <polygon points="414,270 405,266 405,274" fill="#334155"/>
+  <polygon points="60,20 56,29 64,29" fill="#334155"/>
+  <text x="404" y="288" font-size="12" fill="#334155" text-anchor="end">소득 Y</text>
+  <text x="56" y="18" font-size="12" fill="#334155">이자율 r</text>
+  <line x1="142" y1="143" x2="307" y2="258" stroke="#2563eb" stroke-width="2"/>
+  <text x="310" y="263" font-size="11" fill="#2563eb">IS</text>
+  <line x1="192" y1="224" x2="357" y2="109" stroke="#7c3aed" stroke-width="2"/>
+  <text x="360" y="107" font-size="11" fill="#7c3aed">LM₁</text>
+  <line x1="218" y1="252" x2="357" y2="155" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 3"/>
+  <text x="360" y="156" font-size="11" fill="#16a34a">LM₂</text>
+  <line x1="60" y1="201" x2="225" y2="201" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="60" y1="224" x2="258" y2="224" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="225" y1="201" x2="225" y2="270" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="258" y1="224" x2="258" y2="270" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <circle cx="225" cy="201" r="3.6" fill="#111111"/>
+  <circle cx="258" cy="224" r="3.6" fill="#111111"/>
+  <text x="212" y="197" font-size="12" fill="#111111">A</text>
+  <text x="262" y="222" font-size="12" fill="#111111">B</text>
+  <text x="46" y="205" font-size="11" fill="#334155">r₁</text>
+  <text x="46" y="228" font-size="11" fill="#334155">r₂</text>
+  <text x="219" y="284" font-size="11" fill="#334155">Y₁</text>
+  <text x="252" y="284" font-size="11" fill="#334155">Y₂</text>
+  <line x1="300" y1="196" x2="326" y2="178" stroke="#b45309" stroke-width="1.5"/>
+  <polygon points="326,178 318,178 323,185" fill="#b45309"/>
+  <text x="305" y="172" font-size="10.5" fill="#b45309">통화확대</text>
+</svg>
+<figcaption style="color:#999999;font-size:0.8rem;text-align:center;margin-top:0.5rem;">금융정책 확대. 통화공급이 늘면 LM₁→LM₂로 오른쪽(아래)으로 옮겨, 이자율이 r₁에서 r₂로 내리고 투자가 늘어 소득이 Y₁에서 Y₂로 는다. 재정정책과 달리 이자율이 내려가 투자를 밀어내지 않는다.</figcaption>
+</figure>
 
 ## 정책의 상호작용
 
