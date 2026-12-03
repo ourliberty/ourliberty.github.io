@@ -48,6 +48,40 @@ $$
 
 부호가 음인 것은 소득이 조세와 반대로 움직이기 때문이고, 절댓값이 정부구매 승수보다 작은 것은 소비자가 줄어든 조세의 일부를 저축하기 때문이다. 한계소비성향이 0.6이면 조세 승수는 −1.5이다.
 
+<figure style="margin:1.7rem 0;">
+<svg viewBox="0 0 460 340" role="img" aria-label="케인즈 교차와 승수효과" style="width:100%;max-width:470px;display:block;margin:0 auto;border:1px solid #ececec;border-radius:10px;background:#ffffff;font-family:system-ui,-apple-system,sans-serif;">
+  <line x1="65" y1="285" x2="412" y2="285" stroke="#334155" stroke-width="1.5"/>
+  <line x1="65" y1="285" x2="65" y2="22" stroke="#334155" stroke-width="1.5"/>
+  <polygon points="414,285 405,281 405,289" fill="#334155"/>
+  <polygon points="65,20 61,29 69,29" fill="#334155"/>
+  <text x="404" y="303" font-size="12" fill="#334155" text-anchor="end">소득·생산 Y</text>
+  <text x="60" y="18" font-size="12" fill="#334155">계획된 지출 PE</text>
+  <line x1="65" y1="285" x2="325" y2="25" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="300" y="42" font-size="11" fill="#64748b">Y = PE (45°)</text>
+  <line x1="65" y1="238" x2="377" y2="51" stroke="#2563eb" stroke-width="2"/>
+  <text x="381" y="54" font-size="11" fill="#2563eb">PE₁</text>
+  <line x1="65" y1="207" x2="351" y2="35" stroke="#16a34a" stroke-width="2"/>
+  <text x="324" y="30" font-size="11" fill="#16a34a">PE₂ (G↑)</text>
+  <line x1="182" y1="168" x2="182" y2="285" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="260" y1="90" x2="260" y2="285" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <circle cx="182" cy="168" r="3.5" fill="#111111"/>
+  <circle cx="260" cy="90" r="3.5" fill="#111111"/>
+  <text x="168" y="164" font-size="12" fill="#111111">A</text>
+  <text x="266" y="86" font-size="12" fill="#111111">B</text>
+  <text x="176" y="299" font-size="11" fill="#334155">Y₁</text>
+  <text x="254" y="299" font-size="11" fill="#334155">Y₂</text>
+  <line x1="117" y1="207" x2="117" y2="176" stroke="#b45309" stroke-width="1.5"/>
+  <polygon points="117,208 114,201 120,201" fill="#b45309"/>
+  <polygon points="117,175 114,182 120,182" fill="#b45309"/>
+  <text x="96" y="196" font-size="11" fill="#b45309">ΔG</text>
+  <line x1="182" y1="272" x2="260" y2="272" stroke="#b45309" stroke-width="1.5"/>
+  <polygon points="181,272 188,269 188,275" fill="#b45309"/>
+  <polygon points="261,272 254,269 254,275" fill="#b45309"/>
+  <text x="212" y="267" font-size="11" fill="#b45309">ΔY</text>
+</svg>
+<figcaption style="color:#999999;font-size:0.8rem;text-align:center;margin-top:0.5rem;">케인즈 교차. 정부구매가 ΔG만큼 늘면 지출선이 PE₁에서 PE₂로 올라가 균형이 A에서 B로 옮기고, 소득이 ΔY만큼 는다. ΔY가 ΔG보다 큰 것이 승수효과다. MPC=0.6이면 승수 1/(1−0.6)=2.5로, ΔG의 2.5배만큼 소득이 는다.</figcaption>
+</figure>
+
 ## IS 곡선
 
 케인즈 교차는 계획된 투자를 고정된 것으로 두었다. 그러나 중요한 거시경제 논리 하나는 계획된 투자가 이자율에 의존한다는 것이다. 이자율은 투자자금을 빌리는 비용이므로, 이자율이 오르면 계획된 투자는 준다.
@@ -57,6 +91,48 @@ I = I(r)
 $$
 
 이 투자함수를 케인즈 교차에 넣으면 이자율과 소득의 관계가 보인다. 이자율이 오르면 계획된 투자가 줄고, 계획된 지출 스케줄이 아래로 내려가 균형소득이 준다. 즉 이자율이 오르면 소득이 내린다. 이자율과 소득의 이 음의 관계를 요약한 것이 IS 곡선이고, 따라서 IS 곡선은 우하향한다. 같은 관계를 대부자금 시장으로도 설명할 수 있다. 이자율이 오르면 투자가 줄고, 재화시장이 균형을 이루는 소득도 준다.
+
+<figure style="margin:1.7rem 0;">
+<svg viewBox="0 0 440 372" role="img" aria-label="케인즈 교차에서 IS 곡선 도출" style="width:100%;max-width:450px;display:block;margin:0 auto;border:1px solid #ececec;border-radius:10px;background:#ffffff;font-family:system-ui,-apple-system,sans-serif;">
+  <!-- 상단: 케인즈 교차 -->
+  <line x1="70" y1="175" x2="382" y2="175" stroke="#334155" stroke-width="1.4"/>
+  <line x1="70" y1="175" x2="70" y2="16" stroke="#334155" stroke-width="1.4"/>
+  <polygon points="384,175 376,171 376,179" fill="#334155"/>
+  <polygon points="70,14 66,22 74,22" fill="#334155"/>
+  <text x="58" y="14" font-size="11" fill="#334155">PE</text>
+  <text x="378" y="166" font-size="10.5" fill="#94a3b8" text-anchor="end">① 케인즈 교차</text>
+  <line x1="70" y1="175" x2="226" y2="19" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="196" y="30" font-size="10" fill="#64748b">45°</text>
+  <line x1="70" y1="127" x2="238" y2="26" stroke="#2563eb" stroke-width="2"/>
+  <text x="242" y="26" font-size="10.5" fill="#2563eb">PE(r₁)</text>
+  <line x1="70" y1="156" x2="257" y2="44" stroke="#16a34a" stroke-width="2"/>
+  <text x="258" y="52" font-size="10.5" fill="#16a34a">PE(r₂), r₂&gt;r₁</text>
+  <circle cx="190" cy="55" r="3.3" fill="#111111"/>
+  <circle cx="118" cy="127" r="3.3" fill="#111111"/>
+  <!-- 패널 연결 수직 점선 -->
+  <line x1="190" y1="55" x2="190" y2="297" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="118" y1="127" x2="118" y2="264" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- 하단: IS 곡선 -->
+  <line x1="70" y1="330" x2="382" y2="330" stroke="#334155" stroke-width="1.4"/>
+  <line x1="70" y1="330" x2="70" y2="210" stroke="#334155" stroke-width="1.4"/>
+  <polygon points="384,330 376,326 376,334" fill="#334155"/>
+  <polygon points="70,208 66,216 74,216" fill="#334155"/>
+  <text x="58" y="214" font-size="11" fill="#334155">r</text>
+  <text x="378" y="350" font-size="11" fill="#334155" text-anchor="end">소득 Y</text>
+  <text x="378" y="322" font-size="10.5" fill="#94a3b8" text-anchor="end">② IS 곡선</text>
+  <line x1="89" y1="251" x2="219" y2="310" stroke="#7c3aed" stroke-width="2"/>
+  <text x="223" y="311" font-size="11" fill="#7c3aed">IS</text>
+  <line x1="70" y1="297" x2="190" y2="297" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="70" y1="264" x2="118" y2="264" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <circle cx="190" cy="297" r="3.3" fill="#111111"/>
+  <circle cx="118" cy="264" r="3.3" fill="#111111"/>
+  <text x="53" y="301" font-size="11" fill="#334155">r₁</text>
+  <text x="53" y="268" font-size="11" fill="#334155">r₂</text>
+  <text x="184" y="346" font-size="11" fill="#334155">Y₁</text>
+  <text x="112" y="346" font-size="11" fill="#334155">Y₂</text>
+</svg>
+<figcaption style="color:#999999;font-size:0.8rem;text-align:center;margin-top:0.5rem;">IS 곡선의 도출. 위 칸에서 이자율이 r₁에서 r₂로 오르면 투자가 줄어 지출선이 PE(r₁)에서 PE(r₂)로 내려가고, 균형소득이 Y₁에서 Y₂로 준다. 아래 칸에 (Y₁, r₁)과 (Y₂, r₂)를 찍어 이으면 우하향하는 IS 곡선이 된다.</figcaption>
+</figure>
 
 IS 곡선은 재정 정책이 일정하게 주어진 경우에 도출되었다. 따라서 재정 정책이 변하면 IS 곡선이 이동한다. 어떤 이자율에서든 정부구매가 늘면 계획된 지출과 소득이 늘어, IS 곡선은 오른쪽으로 이동한다. 이동 폭은 승수에 정부구매 증가를 곱한 $\Delta G / (1 - MPC)$만큼이다. 조세가 줄어도 지출과 소득이 늘어 IS 곡선이 오른쪽으로 이동한다. 반대로 정부구매가 줄거나 조세가 늘면 IS 곡선은 왼쪽으로 이동한다.
 
@@ -79,6 +155,33 @@ $$
 $$
 
 이 수요곡선은 우하향한다. 공급과 수요가 만나는 곳에서 균형이자율이 정해진다. 이자율이 균형보다 높으면 화폐 공급이 수요를 넘어, 초과 화폐를 쥔 사람들이 이를 예금이나 채권으로 바꾸려 하고 이자율이 내려간다. 반대의 경우 이자율이 올라간다. 이 이론으로 금융 정책의 효과를 볼 수 있다. 중앙은행이 통화공급을 줄이면 실질화폐잔고 공급이 왼쪽으로 이동해 균형이자율이 오르고, 통화공급을 늘리면 이자율이 내린다.
+
+<figure style="margin:1.7rem 0;">
+<svg viewBox="0 0 440 300" role="img" aria-label="유동성 선호 이론과 통화긴축" style="width:100%;max-width:450px;display:block;margin:0 auto;border:1px solid #ececec;border-radius:10px;background:#ffffff;font-family:system-ui,-apple-system,sans-serif;">
+  <line x1="65" y1="260" x2="412" y2="260" stroke="#334155" stroke-width="1.5"/>
+  <line x1="65" y1="260" x2="65" y2="22" stroke="#334155" stroke-width="1.5"/>
+  <polygon points="414,260 405,256 405,264" fill="#334155"/>
+  <polygon points="65,20 61,29 69,29" fill="#334155"/>
+  <text x="404" y="278" font-size="12" fill="#334155" text-anchor="end">실질화폐잔고 M/P</text>
+  <text x="60" y="18" font-size="12" fill="#334155">이자율 r</text>
+  <line x1="245" y1="260" x2="245" y2="38" stroke="#dc2626" stroke-width="2"/>
+  <text x="249" y="36" font-size="11" fill="#dc2626">(M/P)₁ˢ</text>
+  <line x1="200" y1="260" x2="200" y2="38" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <text x="150" y="36" font-size="11" fill="#dc2626">(M/P)₂ˢ</text>
+  <line x1="125" y1="53" x2="365" y2="237" stroke="#0891b2" stroke-width="2"/>
+  <text x="352" y="228" font-size="11" fill="#0891b2">L(r, Y)</text>
+  <line x1="65" y1="145" x2="245" y2="145" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="65" y1="110" x2="200" y2="110" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <circle cx="245" cy="145" r="3.5" fill="#111111"/>
+  <circle cx="200" cy="110" r="3.5" fill="#111111"/>
+  <text x="49" y="149" font-size="11" fill="#334155">r₁</text>
+  <text x="49" y="114" font-size="11" fill="#334155">r₂</text>
+  <line x1="241" y1="249" x2="205" y2="249" stroke="#b45309" stroke-width="1.5"/>
+  <polygon points="203,249 210,246 210,252" fill="#b45309"/>
+  <text x="206" y="243" font-size="10.5" fill="#b45309">통화긴축</text>
+</svg>
+<figcaption style="color:#999999;font-size:0.8rem;text-align:center;margin-top:0.5rem;">유동성 선호 이론. 실질화폐잔고 공급은 수직(이자율과 무관), 수요 L(r, Y)는 우하향한다. 중앙은행이 통화공급을 줄이면 공급선이 왼쪽으로 옮겨(실선→점선), 균형이자율이 r₁에서 r₂로 오른다.</figcaption>
+</figure>
 
 통화긴축이 이자율에 미치는 효과는 기간에 따라 다르다. 1979년 폴 볼커가 이끈 연준의 통화긴축 직후에는 유동성 선호 이론이 예측한 대로 명목이자율이 올랐다. 그러나 긴축이 인플레이션과 기대 인플레이션을 낮추자 피셔효과를 통해 명목이자율은 장기적으로 내렸다. 단기에는 유동성 선호, 장기에는 피셔효과를 함께 보아야 한다.
 
