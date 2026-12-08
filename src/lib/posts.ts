@@ -12,10 +12,14 @@ import rehypeHighlight from "rehype-highlight";
 import rehypeStringify from "rehype-stringify";
 
 // 카테고리 목록: 주소(slug) → 화면에 보이는 기호
-// diary: ∂(하루의 조각·단상) / review: ∴(보고 읽은 뒤의 결론) / study: Σ(쌓여가는 배움)
+// 기호는 '저술 주체'를 뜻한다 (왼쪽부터):
+//   diary  ∴ — 100% 내가 쓴 글 (나의 사유로 내린 결론)
+//   review ∂ — 일부 AI의 도움을 받아 쓴 글 (부분적으로만 나의 저술)
+//   study  Σ — 완전히 AI가 쓴 글 (기계가 합산·생성)
+// (∃ '존재한다'는 상단 내비게이션의 소개(about) 링크에서 사용)
 export const CATEGORIES = {
-  diary: "∂",
-  review: "∴",
+  diary: "∴",
+  review: "∂",
   study: "Σ",
 } as const;
 
@@ -30,7 +34,7 @@ export const SUBCATEGORIES: Record<CategorySlug, Record<string, string>> = {
 };
 
 // 카테고리별 공지(저술 주체 안내) — 카테고리 페이지 상단에 영어로 표시
-// 왼쪽부터: diary(∂) 100% 내 글 / review(∴) 일부 AI 도움 / study(Σ) 완전히 AI 작성
+// 왼쪽부터: diary(∴) 100% 내 글 / review(∂) 일부 AI 도움 / study(Σ) 완전히 AI 작성
 export const CATEGORY_NOTICES: Record<CategorySlug, string> = {
   diary: "Written entirely by me.",
   review: "Written by me, with some help from AI.",

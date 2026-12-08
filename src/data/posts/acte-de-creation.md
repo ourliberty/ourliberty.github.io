@@ -2,7 +2,7 @@
 title: 'Qu’est-ce que l’acte de création?'
 excerpt: ''
 date: '2026-11-08'
-category: review
+category: diary
 ---
 
 En relisant cette conférence, ce qui me retient d’abord, c’est son refus de départ. la philosophie n’est pas faite pour réfléchir sur le cinéma, car aucune discipline n’a besoin d’une autre pour penser ce qu’elle fait. Chacune crée dans sa propre matière.. des concepts, des blocs de mouvement-durée, des fonctions...et elles ne se rencontrent qu’à une limite commune, l’espace-temps. J’aime que l’idée n’y soit jamais générale, elle est déjà un potentiel engagé dans un mode d’expression, si bien qu’ avoir une idée en quelque chose défait d’avance toute hiérarchie entre les arts, les sciences et la philosophie. un créateur ne fait que ce dont il a absolument besoin, jamais par plaisir, toujours par nécessité.
