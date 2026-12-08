@@ -2,7 +2,7 @@
 title: '#집이없어'
 excerpt: ''
 date: '2026-09-12'
-category: study
+category: diary
 keywords: ['부동산', '공부']
 ---
 

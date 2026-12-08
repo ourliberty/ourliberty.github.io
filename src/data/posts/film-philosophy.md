@@ -2,7 +2,7 @@
 title: '영상철학 중간~'
 excerpt: ''
 date: '2026-11-01'
-category: study
+category: diary
 keywords: ['영상철학', '들뢰즈', '철학']
 ---
 

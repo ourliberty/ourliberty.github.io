@@ -82,13 +82,9 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
         </div>
       )}
       <div
-        className={
-          // 모든 글: 넉넉한 폭(68ch) + 양쪽 정렬(좌우로 꽉 차게) + 가운데 배치.
-          // 일기만 글씨를 더 작고 회색으로(prose-sm prose-diary), 정렬·폭은 공통.
-          post.category === "diary"
-            ? "prose prose-neutral prose-sm prose-diary mx-auto max-w-[68ch] text-justify"
-            : "prose prose-neutral mx-auto max-w-[68ch] text-justify"
-        }
+        // 모든 글 공통: 넉넉한 폭(68ch) + 양쪽 정렬 + 가운데 배치.
+        // (카테고리는 저술 주체를 뜻하므로 본문 스타일은 카테고리와 무관하게 통일)
+        className="prose prose-neutral mx-auto max-w-[68ch] text-justify"
         dangerouslySetInnerHTML={{ __html: post.contentHtml }}
       />
       <footer className="mt-24 text-center">

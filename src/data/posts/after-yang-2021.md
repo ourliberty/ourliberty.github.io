@@ -2,7 +2,7 @@
 title: '〈애프터 양〉(2021)'
 excerpt: '코고나다'
 date: '2026-09-19'
-category: review
+category: diary
 keywords: ['영화', '철학']
 ---
 
