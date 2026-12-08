@@ -36,9 +36,9 @@ export const SUBCATEGORIES: Record<CategorySlug, Record<string, string>> = {
 // 카테고리별 공지(저술 주체 안내) — 카테고리 페이지 상단에 영어로 표시
 // 왼쪽부터: diary(∴) 100% 내 글 / review(∂) 일부 AI 도움 / study(Σ) 완전히 AI 작성
 export const CATEGORY_NOTICES: Record<CategorySlug, string> = {
-  diary: "Written entirely by me.",
-  review: "Written by me, with some help from AI.",
-  study: "Written entirely by AI.",
+  diary: "Written entirely by me",
+  review: "Written by me, with some help from AI",
+  study: "Written entirely by AI",
 };
 
 export interface PostMeta {
