@@ -85,7 +85,7 @@ export default function RootLayout({
               title="about"
               className="transition-colors duration-300 hover:text-ink"
             >
-              ∴
+              ∃
             </Link>
           </nav>
         </header>
