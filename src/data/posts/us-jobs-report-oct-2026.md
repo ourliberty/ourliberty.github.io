@@ -2,7 +2,7 @@
 title: '미국 고용보고서 발표와 10월 금리 인상, 연말 일정에 대해서'
 excerpt: ''
 date: '2026-10-04'
-category: study
+category: review
 keywords: ['경제', '금리', '공부']
 ---
 
