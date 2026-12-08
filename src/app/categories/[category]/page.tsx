@@ -3,6 +3,7 @@ import Link from "next/link";
 import PostCard from "@/components/PostCard";
 import {
   CATEGORIES,
+  CATEGORY_NOTICES,
   SUBCATEGORIES,
   getPostsByCategory,
   type CategorySlug,
@@ -38,7 +39,10 @@ export default async function CategoryPage({
         <h1 className="font-serif text-4xl font-medium tracking-tight">
           {CATEGORIES[slug]}
         </h1>
-        <p className="mt-3 text-[0.68rem] uppercase tracking-[0.3em] text-soft">
+        <p className="mx-auto mt-5 max-w-sm font-serif text-[0.95rem] italic leading-relaxed text-soft">
+          {CATEGORY_NOTICES[slug]}
+        </p>
+        <p className="mt-4 text-[0.68rem] uppercase tracking-[0.3em] text-soft">
           {posts.length} {posts.length === 1 ? "entry" : "entries"}
         </p>
         <nav className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.65rem] uppercase tracking-[0.25em] text-soft">
