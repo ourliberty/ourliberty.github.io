@@ -39,6 +39,44 @@ category: study
 
 정답: **B.** 변동환율제에서 재정확대는 IS\*만 오른쪽으로 옮기고 LM\*(수직)은 그대로다. 따라서 새 균형은 IS\*₂와 LM\*₁이 만나는 점 B이다. 생산량은 $Y_1$ 그대로이고, 환율만 $e_2$에서 $e_1$으로 절상된다. 절상된 환율이 순수출을 줄여 정부지출 증가를 정확히 상쇄한다(순수출 구축).
 
+<figure style="margin:1.7rem 0;">
+<svg viewBox="0 0 470 320" role="img" aria-label="IS*-LM* 그래프: 변동환율제 재정확대" style="width:100%;max-width:460px;display:block;margin:0 auto;border:1px solid #ececec;border-radius:10px;background:#ffffff;font-family:system-ui,-apple-system,sans-serif;">
+  <line x1="65" y1="275" x2="427" y2="275" stroke="#334155" stroke-width="1.5"/>
+  <line x1="65" y1="275" x2="65" y2="24" stroke="#334155" stroke-width="1.5"/>
+  <polygon points="429,275 420,271 420,279" fill="#334155"/>
+  <polygon points="65,22 61,31 69,31" fill="#334155"/>
+  <text x="58" y="20" font-size="12" fill="#334155">환율 e</text>
+  <text x="420" y="293" font-size="12" fill="#334155" text-anchor="end">소득 Y</text>
+  <line x1="200" y1="275" x2="200" y2="45" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="320" y1="275" x2="320" y2="45" stroke="#7c3aed" stroke-width="2"/>
+  <text x="178" y="42" font-size="11" fill="#7c3aed">LM*₁</text>
+  <text x="300" y="42" font-size="11" fill="#7c3aed">LM*₂</text>
+  <line x1="150" y1="152" x2="378" y2="256" stroke="#2563eb" stroke-width="2"/>
+  <line x1="150" y1="97" x2="378" y2="201" stroke="#16a34a" stroke-width="2"/>
+  <text x="381" y="258" font-size="11" fill="#2563eb">IS*₁</text>
+  <text x="381" y="201" font-size="11" fill="#16a34a">IS*₂</text>
+  <line x1="65" y1="120" x2="200" y2="120" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="65" y1="175" x2="320" y2="175" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="65" y1="230" x2="320" y2="230" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="200" y1="175" x2="200" y2="275" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="320" y1="175" x2="320" y2="275" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <circle cx="200" cy="175" r="3.4" fill="#111111"/>
+  <circle cx="200" cy="120" r="3.4" fill="#dc2626"/>
+  <circle cx="320" cy="175" r="3.4" fill="#111111"/>
+  <circle cx="320" cy="230" r="3.4" fill="#111111"/>
+  <text x="184" y="189" font-size="12" fill="#111111">A</text>
+  <text x="206" y="116" font-size="12" fill="#dc2626">B</text>
+  <text x="326" y="172" font-size="12" fill="#111111">C</text>
+  <text x="326" y="244" font-size="12" fill="#111111">D</text>
+  <text x="46" y="124" font-size="11" fill="#334155">e₁</text>
+  <text x="46" y="179" font-size="11" fill="#334155">e₂</text>
+  <text x="46" y="234" font-size="11" fill="#334155">e₃</text>
+  <text x="193" y="290" font-size="11" fill="#334155">Y₁</text>
+  <text x="313" y="290" font-size="11" fill="#334155">Y₂</text>
+</svg>
+<figcaption style="color:#999999;font-size:0.8rem;text-align:center;margin-top:0.5rem;">재정확대로 IS*₁→IS*₂만 이동하고 LM*₁(수직)은 그대로이므로 새 균형은 B. 생산량은 Y₁ 불변, 환율만 e₂→e₁으로 절상된다.</figcaption>
+</figure>
+
 **8. 변동환율제 하의 소국개방경제에서 정부가 외국 상품에 관세를 부과하면, 새로운 단기 균형에서?**
 
 정답: **수입과 수출이 모두 같은 크기로 감소한다.** 관세는 순수출 곡선을 밖으로 밀어 IS\*를 오른쪽으로 옮기지만, 변동환율제에서는 LM\*이 그대로라 생산량이 변하지 않고 환율만 절상된다. 순수출 $NX = S - I$인데 저축과 투자가 그대로이므로 순수출(무역수지)은 변하지 않는다. 관세로 줄어든 수입만큼 절상이 수출을 줄여, 수입과 수출이 같은 크기로 감소하고 무역량만 준다.
@@ -50,6 +88,32 @@ category: study
 **10. (원 퀴즈 10번 · 그래프 Risk Premium) 초기 균형 A(IS\*₁, LM\*₁)에서 위험 프리미엄이 증가하면, LM\*₁은 \_\_\_로, IS\*₁은 \_\_\_로 이동한다.**
 
 정답: **LM\*₂; IS\*₃.** 위험 프리미엄 $\theta$가 커지면 국내 이자율 $r = r^{*} + \theta$가 오른다. 높은 이자율은 화폐수요를 줄이므로, 주어진 통화공급에서 화폐시장이 균형을 이루려면 소득이 더 커야 해 LM\*이 오른쪽(LM\*₂)으로 이동한다. 동시에 높은 이자율은 투자를 줄여 IS\*가 왼쪽(IS\*₃)으로 이동한다.
+
+<figure style="margin:1.7rem 0;">
+<svg viewBox="0 0 470 300" role="img" aria-label="위험 프리미엄 그래프 (IS*-LM*)" style="width:100%;max-width:460px;display:block;margin:0 auto;border:1px solid #ececec;border-radius:10px;background:#ffffff;font-family:system-ui,-apple-system,sans-serif;">
+  <line x1="65" y1="260" x2="427" y2="260" stroke="#334155" stroke-width="1.5"/>
+  <line x1="65" y1="260" x2="65" y2="24" stroke="#334155" stroke-width="1.5"/>
+  <polygon points="429,260 420,256 420,264" fill="#334155"/>
+  <polygon points="65,22 61,31 69,31" fill="#334155"/>
+  <text x="58" y="20" font-size="12" fill="#334155">환율 e</text>
+  <text x="420" y="278" font-size="12" fill="#334155" text-anchor="end">소득 Y</text>
+  <line x1="170" y1="260" x2="170" y2="50" stroke="#7c3aed" stroke-width="1.6"/>
+  <line x1="235" y1="260" x2="235" y2="42" stroke="#7c3aed" stroke-width="3"/>
+  <line x1="300" y1="260" x2="300" y2="50" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="152" y="40" font-size="11" fill="#7c3aed">LM*₃</text>
+  <text x="218" y="38" font-size="11" fill="#7c3aed">LM*₁</text>
+  <text x="283" y="40" font-size="11" fill="#7c3aed">LM*₂</text>
+  <line x1="130" y1="67" x2="370" y2="177" stroke="#2563eb" stroke-width="1.6"/>
+  <line x1="130" y1="112" x2="370" y2="222" stroke="#2563eb" stroke-width="3"/>
+  <line x1="130" y1="157" x2="344" y2="255" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="373" y="177" font-size="11" fill="#2563eb">IS*₂</text>
+  <text x="373" y="223" font-size="11" fill="#2563eb">IS*₁</text>
+  <text x="347" y="253" font-size="11" fill="#2563eb">IS*₃</text>
+  <circle cx="235" cy="160" r="3.6" fill="#111111"/>
+  <text x="240" y="156" font-size="12" fill="#111111">A</text>
+</svg>
+<figcaption style="color:#999999;font-size:0.8rem;text-align:center;margin-top:0.5rem;">초기 균형 A는 IS*₁과 LM*₁(굵은 선)의 교차점. 위험프리미엄이 커지면 LM*은 오른쪽(LM*₂)·IS*는 왼쪽(IS*₃)으로, 작아지면 LM*은 왼쪽(LM*₃)·IS*는 오른쪽(IS*₂)으로 옮긴다.</figcaption>
+</figure>
 
 **11. (원 퀴즈 11번 · 그래프 Risk Premium) 새 정부가 위험 프리미엄을 감소시키면, LM\*₁은 \_\_\_로, IS\*₁은 \_\_\_로 이동한다.**
 
@@ -67,6 +131,35 @@ category: study
 
 정답: **LM\*; LM\*₃.** 물가 $P$가 오르면 실질통화잔고 $M/P$가 줄어, 화폐시장을 균형시키는 소득이 작아지므로 LM\*이 왼쪽(LM\*₃)으로 이동한다. 물가가 오를수록 소득이 줄어드는 이 관계가 바로 우하향하는 총수요곡선의 바탕이다(개방경제 AD 도출).
 
+<figure style="margin:1.7rem 0;">
+<svg viewBox="0 0 470 300" role="img" aria-label="IS*-LM*과 AD 도출 그래프" style="width:100%;max-width:460px;display:block;margin:0 auto;border:1px solid #ececec;border-radius:10px;background:#ffffff;font-family:system-ui,-apple-system,sans-serif;">
+  <line x1="65" y1="260" x2="427" y2="260" stroke="#334155" stroke-width="1.5"/>
+  <line x1="65" y1="260" x2="65" y2="24" stroke="#334155" stroke-width="1.5"/>
+  <polygon points="429,260 420,256 420,264" fill="#334155"/>
+  <polygon points="65,22 61,31 69,31" fill="#334155"/>
+  <text x="58" y="20" font-size="12" fill="#334155">환율 e</text>
+  <text x="420" y="278" font-size="12" fill="#334155" text-anchor="end">소득 Y</text>
+  <line x1="170" y1="260" x2="170" y2="50" stroke="#7c3aed" stroke-width="2.4"/>
+  <line x1="235" y1="260" x2="235" y2="42" stroke="#7c3aed" stroke-width="3"/>
+  <line x1="300" y1="260" x2="300" y2="50" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="152" y="40" font-size="11" fill="#7c3aed">LM*₃</text>
+  <text x="218" y="38" font-size="11" fill="#7c3aed">LM*₁</text>
+  <text x="283" y="40" font-size="11" fill="#7c3aed">LM*₂</text>
+  <line x1="130" y1="67" x2="370" y2="177" stroke="#2563eb" stroke-width="1.6"/>
+  <line x1="130" y1="112" x2="370" y2="222" stroke="#2563eb" stroke-width="3"/>
+  <line x1="130" y1="157" x2="344" y2="255" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="373" y="177" font-size="11" fill="#2563eb">IS*₂</text>
+  <text x="373" y="223" font-size="11" fill="#2563eb">IS*₁</text>
+  <text x="347" y="253" font-size="11" fill="#2563eb">IS*₃</text>
+  <circle cx="235" cy="160" r="3.6" fill="#111111"/>
+  <text x="240" y="156" font-size="12" fill="#111111">A</text>
+  <line x1="200" y1="150" x2="178" y2="150" stroke="#b45309" stroke-width="1.5"/>
+  <polygon points="176,150 183,147 183,153" fill="#b45309"/>
+  <text x="180" y="143" font-size="10" fill="#b45309">물가↑</text>
+</svg>
+<figcaption style="color:#999999;font-size:0.8rem;text-align:center;margin-top:0.5rem;">국내 물가가 오르면 실질통화 M/P가 줄어 LM*₁이 왼쪽(LM*₃)으로 이동한다. 물가↑→소득↓의 이 관계가 우하향 총수요곡선을 이룬다.</figcaption>
+</figure>
+
 **15. 변동환율제 하의 먼델-플레밍 모형에서 세계 이자율의 증가는?**
 
 정답: **소득과 순수출이 모두 증가하게 만든다.** 세계이자율 $r^{*}$가 오르면, 높아진 이자율에 화폐수요가 줄어 LM\*이 오른쪽으로 옮겨 생산량이 는다(소득은 LM\*이 결정한다). 동시에 높은 이자율로 투자가 줄어 IS\*는 왼쪽으로 옮기는데, 그 결과 환율이 절하되어 순수출이 늘고 그 증가가 늘어난 소득을 뒷받침한다.
@@ -76,6 +169,52 @@ category: study
 **16. (원 퀴즈 16번 · 그래프 AD-AS Shifts) 생산량 $\bar Y$, 가격 $P_1$의 장기 균형 A에서, 예상치 못한 통화긴축으로 총수요가 AD₁에서 AD₃로 이동하면, 장기적 화폐 중립성은 어떤 이동으로 나타나는가?**
 
 정답: **A에서 B.** 통화긴축으로 총수요가 왼쪽(AD₃)으로 이동하면, 단기에는 가격이 경직적이어서 단기 총공급(AS₁)을 따라 생산량이 자연율 아래로 떨어진다(단기 균형은 점 G 부근). 그러나 장기에는 가격과 임금이 완전히 조정되어 생산량이 자연율 $\bar Y$로 돌아오고 물가만 $P_1$에서 $P_3$로 내린다. 생산량은 그대로이고 물가만 변하는 이 결과가 화폐의 장기 중립성이며, 수직의 장기 총공급선 위에서 A에서 B로의 이동으로 나타난다.
+
+<figure style="margin:1.7rem 0;">
+<svg viewBox="0 0 480 360" role="img" aria-label="AD-AS 이동과 장기 화폐 중립성" style="width:100%;max-width:470px;display:block;margin:0 auto;border:1px solid #ececec;border-radius:10px;background:#ffffff;font-family:system-ui,-apple-system,sans-serif;">
+  <line x1="70" y1="320" x2="447" y2="320" stroke="#334155" stroke-width="1.5"/>
+  <line x1="70" y1="320" x2="70" y2="24" stroke="#334155" stroke-width="1.5"/>
+  <polygon points="449,320 440,316 440,324" fill="#334155"/>
+  <polygon points="70,22 66,31 74,31" fill="#334155"/>
+  <text x="62" y="20" font-size="12" fill="#334155">물가 P</text>
+  <text x="440" y="338" font-size="12" fill="#334155" text-anchor="end">소득 Y</text>
+  <line x1="255" y1="320" x2="255" y2="30" stroke="#334155" stroke-width="1.8"/>
+  <line x1="175" y1="230" x2="335" y2="110" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="175" y1="165" x2="335" y2="45" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="175" y1="295" x2="335" y2="175" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="338" y="112" font-size="10.5" fill="#dc2626">AS₁</text>
+  <text x="338" y="48" font-size="10.5" fill="#dc2626">AS₂</text>
+  <text x="338" y="177" font-size="10.5" fill="#dc2626">AS₃</text>
+  <line x1="155" y1="110" x2="355" y2="230" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="155" y1="45" x2="355" y2="165" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="155" y1="175" x2="355" y2="295" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="358" y="167" font-size="10.5" fill="#2563eb">AD₂</text>
+  <text x="358" y="232" font-size="10.5" fill="#2563eb">AD₁</text>
+  <text x="358" y="297" font-size="10.5" fill="#2563eb">AD₃</text>
+  <line x1="70" y1="105" x2="255" y2="105" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="70" y1="170" x2="255" y2="170" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="70" y1="235" x2="255" y2="235" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+  <circle cx="255" cy="170" r="4" fill="#111111"/>
+  <circle cx="255" cy="235" r="4" fill="#111111"/>
+  <circle cx="255" cy="105" r="3.2" fill="#64748b"/>
+  <circle cx="303" cy="134" r="3.2" fill="#64748b"/>
+  <circle cx="303" cy="199" r="3.2" fill="#64748b"/>
+  <circle cx="207" cy="141" r="3.2" fill="#64748b"/>
+  <circle cx="207" cy="206" r="4" fill="#b45309"/>
+  <text x="261" y="166" font-size="12" fill="#111111">A</text>
+  <text x="261" y="240" font-size="12" fill="#111111">B</text>
+  <text x="261" y="101" font-size="11" fill="#64748b">C</text>
+  <text x="308" y="131" font-size="11" fill="#64748b">E</text>
+  <text x="308" y="203" font-size="11" fill="#64748b">D</text>
+  <text x="192" y="137" font-size="11" fill="#64748b">F</text>
+  <text x="189" y="210" font-size="11" fill="#b45309">G</text>
+  <text x="48" y="109" font-size="11" fill="#334155">P₂</text>
+  <text x="48" y="174" font-size="11" fill="#334155">P₁</text>
+  <text x="48" y="239" font-size="11" fill="#334155">P₃</text>
+  <text x="248" y="337" font-size="12" fill="#334155">Ȳ</text>
+</svg>
+<figcaption style="color:#999999;font-size:0.8rem;text-align:center;margin-top:0.5rem;">통화긴축으로 AD₁→AD₃. 단기에는 AS₁을 따라 점 G(생산량↓·물가↓)로 가지만, 장기에는 가격이 조정돼 생산량이 자연율 Ȳ로 돌아오고 물가만 P₃로 내려 점 B에 이른다. A→B가 장기 화폐 중립성이다.</figcaption>
+</figure>
 
 **17. 필립스 곡선은 인플레이션과 실업 간의 \_\_\_관계를, 단기 총공급곡선은 가격과 생산량 간의 \_\_\_관계를 나타낸다.**
 
