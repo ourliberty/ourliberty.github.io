@@ -3,6 +3,7 @@ title: '경제원론 퀴즈'
 excerpt: ''
 date: '2026-12-09'
 category: study
+private: true
 ---
 
 
